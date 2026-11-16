@@ -10,8 +10,8 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.lade.draft.internal.chat.chip.ChipKind
 import app.lade.draftdata.DraftModel
-import app.lade.entry.EntryKind
-import app.lade.entry.ui.icon
+import app.lade.domain.models.EntryKind
+import app.lade.ui.entry.icon
 import app.lade.humanize.api.Humanize
 import app.lade.ui.extension.capitalize
 

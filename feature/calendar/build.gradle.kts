@@ -24,16 +24,13 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
     implementation(project(":core:ui"))
-    implementation(project(":core:entry"))
-    implementation(project(":core:goal"))
+    implementation(project(":core:domain"))
 
     implementation(project(":db:agenda-store"))
 
     implementation(project(":feature:calendar-data"))
     implementation(project(":feature:draft"))
-    implementation(project(":feature:categories"))
     implementation(project(":feature:agenda-ui"))
 
     implementation(libs.androidx.core.ktx)

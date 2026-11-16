@@ -1,9 +1,10 @@
 package app.lade.agenda.data.series
 
+/*
 import app.lade.agenda.api.series.SeriesEditDraft
 import app.lade.agenda.api.series.SeriesEditScope
-import app.lade.agenda.data.entry.toApi
-import app.lade.agenda.data.entry.toEntity
+import app.lade.agenda.data.entry.toUi
+import app.lade.agenda.data.entry.toData
 import app.lade.agendastore.entry.EntryDao
 import java.time.LocalDate
 import javax.inject.Inject
@@ -19,7 +20,7 @@ class SeriesEditor @Inject constructor(
         scope: SeriesEditScope,
         draft: SeriesEditDraft,
     ): Long {
-        val series = entryDao.getById(entryId)?.toApi()
+        val series = entryDao.getById(entryId)?.toUi()
             ?: error("Entry $entryId not found")
         require(series.isSeries) { "entry is not a series" }
         return when (scope) {
@@ -30,7 +31,7 @@ class SeriesEditor @Inject constructor(
                     endTime = draft.endTime ?: series.endTime,
                     templateId = draft.templateId ?: series.templateId,
                 )
-                entryDao.update(updated.toEntity())
+                entryDao.update(updated.toData())
                 updated.id
             }
             SeriesEditScope.THIS_DAY_ONLY -> {
@@ -45,8 +46,8 @@ class SeriesEditor @Inject constructor(
                     rrule = null,
                     createdAtEpochMs = System.currentTimeMillis(),
                 )
-                entryDao.insert(single.toEntity())
+                entryDao.insert(single.toData())
             }
         }
     }
-}
+}*/

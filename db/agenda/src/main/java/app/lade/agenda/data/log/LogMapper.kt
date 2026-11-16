@@ -1,15 +1,14 @@
 package app.lade.agenda.data.log
 
 import app.lade.agenda.api.log.LogModel
-import app.lade.agenda.api.log.LogOrigin
-import app.lade.agendastore.log.LogEntity
+import app.lade.agendastore.entities.LogEntity
 
 fun LogEntity.toApi(): LogModel = LogModel(
     id = id,
     entryId = entryId,
     epochDay = epochDay,
     goalId = goalId,
-    name = name,
+    name = title,
     unit = unit,
     plannedAmount = plannedAmount,
     plannedRepeat = plannedRepeat,
@@ -17,7 +16,6 @@ fun LogEntity.toApi(): LogModel = LogModel(
     actualAmount = actualAmount,
     actualRepeat = actualRepeat,
     actualWeight = actualWeight,
-    origin = LogOrigin.fromStorage(origin),
     createdAtEpochMs = createdAtEpochMs,
 )
 
@@ -26,7 +24,7 @@ fun LogModel.toEntity(): LogEntity = LogEntity(
     entryId = entryId,
     epochDay = epochDay,
     goalId = goalId,
-    name = name,
+    title = name,
     unit = unit,
     plannedAmount = plannedAmount,
     plannedRepeat = plannedRepeat,
@@ -34,6 +32,5 @@ fun LogModel.toEntity(): LogEntity = LogEntity(
     actualAmount = actualAmount,
     actualRepeat = actualRepeat,
     actualWeight = actualWeight,
-    origin = origin.storage,
     createdAtEpochMs = createdAtEpochMs,
 )

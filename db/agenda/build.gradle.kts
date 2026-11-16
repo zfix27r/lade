@@ -19,13 +19,8 @@ android {
 }
 
 dependencies {
-    api(project(":core:entry"))
-    api(project(":core:goal"))
-    api(project(":core:log"))
-    api(project(":core:note"))
 
     implementation(project(":core:database"))
-    implementation(project(":core:resources"))
     implementation(project(":db:agenda-store"))
     implementation(project(":feature:recurrence"))
 

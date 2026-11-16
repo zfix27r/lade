@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.lade.draftdata.DraftModel
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.ui.theme.LadeMotion
 import app.lade.ui.theme.Spacing
 

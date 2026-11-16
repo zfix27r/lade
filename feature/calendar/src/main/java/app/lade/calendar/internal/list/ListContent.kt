@@ -22,26 +22,31 @@ import app.lade.calendar.api.config.ListConfig
 import app.lade.calendar.internal.card.CalendarCardEntry
 import app.lade.calendar.internal.card.expandable.CardExpandableKey
 import app.lade.calendar.internal.card.expandable.rememberCardExpandableState
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
+import app.lade.calendardata.api.models.CalendarDayModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
 @Composable
 internal fun ListContent(
-    days: StateFlow<List<CalendarDataModel>>,
+    days: StateFlow<List<CalendarDayModel>>,
     topOffsetProvider: () -> Dp,
-    config: ListConfig,
-    panelHeight: Dp,
     listState: LazyListState,
-    onOpenAgenda: (LocalDate, CalendarDataFullAgendaModel) -> Unit,
-    onEntryLongPress: (LocalDate, CalendarDataFullAgendaModel) -> Unit,
+    navToAgendaByEntryId: (Long) -> Unit,
+    onEntryLongPress: (LocalDate, CalendarDataAgendaModel) -> Unit,
     onGoalToggle: (Long, LocalDate, Long) -> Unit,
     onGoalValueChange: (Long, LocalDate, Long, Int) -> Unit,
+    config: ListConfig,
     modifier: Modifier = Modifier,
 ) {
     val daysValue by days.collectAsStateWithLifecycle()
-    println(daysValue)
+
     val expandableState = rememberCardExpandableState()
+
+
+    val panelHeight = config.bottomPaddingForInputBar
+
+
 
     Box(
         modifier = modifier
@@ -74,7 +79,7 @@ internal fun ListContent(
                         agenda = agenda,
                         date = day.date,
                         expanded = isExpanded,
-                        onOpenAgenda = { onOpenAgenda(day.date, agenda) },
+                        onOpenAgenda = { navToAgendaByEntryId(agenda.entry.id) },
                         onLongPress = { onEntryLongPress(day.date, agenda) },
                         onToggleExpand = { expandableState.toggle(expandableKey) },
                         onGoalBinaryClick = { goalId ->
@@ -87,6 +92,7 @@ internal fun ListContent(
                 }
             }
         }
+
         if (daysValue.all { it.agendas.isEmpty() }) {
             CalendarListEmptyState(
                 icon = Icons.AutoMirrored.Filled.EventNote,

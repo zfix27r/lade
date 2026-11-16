@@ -1,7 +1,7 @@
 package app.lade.entrydetailsscreen.domain.model
 
 import app.lade.daypart.domain.DayPartClock
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.schedule.data.TemporalOptions
 
 data class EntryEditUiState(

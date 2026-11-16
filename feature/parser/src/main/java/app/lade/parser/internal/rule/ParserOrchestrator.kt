@@ -70,6 +70,8 @@ internal class ParserOrchestrator @Inject constructor() {
             )
         }
 
-        return current
+        return current.copy(
+            remaining = if (remaining.isBlank()) ParserContract.skip() else ParserContract.found(remaining),
+        )
     }
 }

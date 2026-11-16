@@ -3,8 +3,8 @@ package app.lade.agenda.data.log
 import app.lade.agenda.api.log.LogModel
 import app.lade.agenda.api.log.LogOrigin
 import app.lade.agenda.api.log.LogSaveModel
-import app.lade.agendastore.goal.GoalDao
-import app.lade.agendastore.log.LogDao
+import app.lade.agendastore.dao.GoalDao
+import app.lade.agendastore.dao.LogDao
 import javax.inject.Inject
 import javax.inject.Singleton
 

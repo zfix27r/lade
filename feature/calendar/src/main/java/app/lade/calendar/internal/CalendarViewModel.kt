@@ -3,19 +3,22 @@ package app.lade.calendar.internal
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.lade.calendar.api.config.DefaultTimelineWindowConfig
-import app.lade.calendar.api.config.TimelineWindowConfig
+import app.lade.calendar.api.config.CalendarConfig
 import app.lade.calendar.internal.data.MarkedDatesStore
-import app.lade.calendar.internal.data.calendarRange
 import app.lade.calendar.internal.data.shiftCalendarDate
 import app.lade.calendar.internal.data.timelineWindow
-import app.lade.calendar.internal.dates.CalendarDatesWeekModel
 import app.lade.calendar.internal.dates.grid.buildCalendarDatesWeeks
 import app.lade.calendar.internal.main.CalendarDateMode
-import app.lade.calendar.internal.main.CalendarMode
+import app.lade.calendar.api.config.main.CalendarMode
 import app.lade.calendar.internal.main.CalendarUiEvent
-import app.lade.calendardata.api.CalendarDataApi
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendar.internal.main.CalendarUiState
+import app.lade.calendardata.api.FinishTimerUseCase
+import app.lade.calendardata.api.ObserveCalendarUseCase
+import app.lade.calendardata.api.SetGoalAmountUseCase
+import app.lade.calendardata.api.SkipAllGoalsUseCase
+import app.lade.calendardata.api.StartTimerUseCase
+import app.lade.calendardata.api.ToggleAllGoalsUseCase
+import app.lade.calendardata.api.ToggleGoalUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -35,103 +38,114 @@ import javax.inject.Inject
 
 @HiltViewModel
 internal class CalendarViewModel @Inject constructor(
-    private val calendarData: CalendarDataApi,
+    private val observeCalendar: ObserveCalendarUseCase,
+    private val toggleGoal: ToggleGoalUseCase,
+    private val toggleAllGoals: ToggleAllGoalsUseCase,
+    private val skipAllGoals: SkipAllGoalsUseCase,
+    private val setGoalAmount: SetGoalAmountUseCase,
+    private val startTimer: StartTimerUseCase,
+    private val finishTimer: FinishTimerUseCase,
     internal val markedDatesStore: MarkedDatesStore,
     private val savedStateHandle: SavedStateHandle,
-    private val timelineConfig: TimelineWindowConfig = DefaultTimelineWindowConfig,
+    private val config: CalendarConfig,
 ) : ViewModel() {
+    private var loadJob: Job? = null
 
-    private val keyDate = "calendar.selectedDate"
-    private val keyMode = "calendar.mode"
-
-    private val initialMode: CalendarMode = savedStateHandle.get<String>(keyMode)
-        ?.let { runCatching { CalendarMode.valueOf(it) }.getOrNull() }
-        ?: CalendarMode.WEEK
-
-    private val initialDate: LocalDate = savedStateHandle.get<String>(keyDate)
-        ?.let(LocalDate::parse)
-        ?: LocalDate.now()
-
-    private val _mode = MutableStateFlow(initialMode)
-    val mode: StateFlow<CalendarMode> = _mode.asStateFlow()
-
-    private val _selectedDate = MutableStateFlow(initialDate)
-    val selectedDate: StateFlow<LocalDate> = _selectedDate.asStateFlow()
-
-    private val _visibleDate = MutableStateFlow(initialDate)
-    val visibleDate: StateFlow<LocalDate> = _visibleDate.asStateFlow()
-
-    private val _days = MutableStateFlow(emptyList<CalendarDataModel>())
-    val days: StateFlow<List<CalendarDataModel>> = _days.asStateFlow()
-
-    private val _marks = MutableStateFlow(emptyMap<LocalDate, CalendarDataMinModel>())
-    val marks: StateFlow<Map<LocalDate, CalendarDataMinModel>> = _marks.asStateFlow()
+    private val _uiState: MutableStateFlow<CalendarUiState?> = MutableStateFlow(null)
+    val uiState: StateFlow<CalendarUiState?> = _uiState.asStateFlow()
 
     private val _events = MutableSharedFlow<CalendarUiEvent>(extraBufferCapacity = 1)
     val events: SharedFlow<CalendarUiEvent> = _events.asSharedFlow()
 
-    private val weekFields: WeekFields = WeekFields.of(Locale.getDefault())
-
-    private var daysJob: Job? = null
-    private var timelineJob: Job? = null
-
-    private var timelineWindow = timelineWindow(initialDate, timelineConfig)
-
-    private var markedDatesStoreStarted = false
-
-    private val _weeks = MutableStateFlow<List<CalendarDatesWeekModel>>(emptyList())
-    val weeks: StateFlow<List<CalendarDatesWeekModel>> = _weeks.asStateFlow()
-
-
     init {
-      //  observeWeeks()
-       // observeModeAndVisibleDate()
-        //observeMarkedDates()
-        //persistState()
+        loadDefault()
     }
 
-    private fun observeWeeks() {
-        val today = LocalDate.now()
-        val from = today.minusYears(RANGE_YEARS_BACK)
-        val to = today.plusYears(RANGE_YEARS_FORWARD)
-        val weekFields = WeekFields.of(Locale.getDefault())
+    fun setSelectedDate(selectedDate: LocalDate) {
+        val current = _uiState.value
+        val mode = current?.mode ?: config.main.mode
 
-        viewModelScope.launch {
-            calendarData.observeMarkedDates(from, to)
-                .catch { t -> _events.tryEmit(CalendarUiEvent.Error(t.message ?: "Load error")) }
-                .collect { marks ->
-                    _weeks.value = buildCalendarDatesWeeks(from, to, marks, weekFields)
-                }
+        savedStateHandle[KEY_SELECTED_DATE] = selectedDate.toString()
+        savedStateHandle[KEY_VISIBLE_DATE] = selectedDate.toString()
+
+        updateRange(mode, selectedDate, selectedDate)
+    }
+
+    fun setVisibleDate(visibleDate: LocalDate) {
+        val current = _uiState.value
+        val selectedDate = current?.selectedDate ?: config.main.today
+        val mode = current?.mode ?: config.main.mode
+
+        savedStateHandle[KEY_VISIBLE_DATE] = visibleDate.toString()
+
+        updateRange(mode, selectedDate, visibleDate)
+    }
+
+    fun setMode(mode: CalendarMode) {
+        val current = _uiState.value
+        val selectedDate = current?.selectedDate ?: config.main.today
+        val visibleDate = current?.visibleDate ?: config.main.today
+
+        savedStateHandle[KEY_MODE] = mode.name
+
+        updateRange(mode, selectedDate, visibleDate)
+    }
+
+    private fun loadDefault() {
+        val mode = savedStateHandle.get<String>(KEY_MODE)
+            ?.let { runCatching { CalendarMode.valueOf(it) }.getOrNull() }
+            ?: config.main.mode
+
+        val selectedDate = savedStateHandle.get<String>(KEY_SELECTED_DATE)
+            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            ?: config.main.today
+
+        val visibleDate = savedStateHandle.get<String>(KEY_VISIBLE_DATE)
+            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            ?: config.main.today
+
+        updateRange(mode, selectedDate, visibleDate)
+    }
+
+    private fun updateRange(mode: CalendarMode, selectedDate: LocalDate, visibleDate: LocalDate) {
+        val current = _uiState.value
+        val range = current?.range
+
+        val buffer =
+            if (mode == CalendarMode.YEAR) config.main.bufferYear else config.main.bufferMonth
+        val newRange = visibleDate.minusMonths(buffer)..visibleDate.plusMonths(buffer)
+
+        if (range != newRange) {
+            loadJob?.cancel()
+            loadJob = viewModelScope.launch {
+                observeCalendar(newRange.start, newRange.endInclusive)
+                    .collect { days ->
+                        _uiState.value = CalendarUiState(
+                            mode = mode,
+                            selectedDate = selectedDate,
+                            visibleDate = visibleDate,
+                            range = newRange,
+                            days = days,
+                        )
+                    }
+            }
+        } else {
+            _uiState.value = current.copy(
+                mode = mode,
+                selectedDate = selectedDate,
+                visibleDate = visibleDate,
+            )
         }
     }
 
-    fun onModeChange(mode: CalendarMode) {
-        _mode.value = mode
-        reload()
-    }
-
-    fun onDateSelected(date: LocalDate) {
-        _selectedDate.value = date
-        _visibleDate.value = date
-    }
-
-    fun onVisibleDateChange(date: LocalDate) {
-        _visibleDate.value = date
-    }
-
-    fun goToday() {
-        val today = LocalDate.now()
-        _selectedDate.value = today
-        _visibleDate.value = today
-    }
-
-    fun onSwipe(direction: CalendarDateMode, isMonth: Boolean) {
-        if (_mode.value == CalendarMode.LIST) return
+    fun onSwipe(direction: CalendarDateMode) {
+        val current = _uiState.value ?: return
+        if (current.mode == CalendarMode.LIST) return
         val delta = when (direction) {
             CalendarDateMode.FORWARD -> 1L
             CalendarDateMode.BACKWARD -> -1L
         }
-        _visibleDate.value = shiftCalendarDate(_visibleDate.value, _mode.value, delta)
+        setVisibleDate(shiftCalendarDate(current.visibleDate, current.mode, delta))
     }
 
     fun onTimelineScroll(firstVisibleDate: LocalDate) {
@@ -153,21 +167,21 @@ internal class CalendarViewModel @Inject constructor(
 
     fun toggleDone(entryId: Long, date: LocalDate) {
         viewModelScope.launch {
-            runCatching { calendarData.toggleAllGoals(entryId, date) }
+            runCatching { toggleAllGoals(entryId, date) }
                 .onFailure { _events.tryEmit(CalendarUiEvent.Error("Failed to toggle")) }
         }
     }
 
     fun toggleGoal(entryId: Long, date: LocalDate, goalId: Long) {
         viewModelScope.launch {
-            runCatching { calendarData.toggleGoal(entryId, date, goalId) }
+            runCatching { toggleGoal(entryId, date, goalId) }
                 .onFailure { _events.tryEmit(CalendarUiEvent.Error("Failed to toggle goal")) }
         }
     }
 
     fun markSkip(entryId: Long, date: LocalDate) {
         viewModelScope.launch {
-            runCatching { calendarData.skipAllGoals(entryId, date) }
+            runCatching { skipAllGoals(entryId, date) }
                 .onFailure { _events.tryEmit(CalendarUiEvent.Error("Failed to skip")) }
         }
     }
@@ -178,7 +192,7 @@ internal class CalendarViewModel @Inject constructor(
 
     fun setGoalAmount(entryId: Long, date: LocalDate, goalId: Long, amount: Int) {
         viewModelScope.launch {
-            runCatching { calendarData.setGoalAmount(entryId, date, goalId, amount) }
+            runCatching { setGoalAmount(entryId, date, goalId, amount) }
                 .onFailure {
                     _events.tryEmit(CalendarUiEvent.Error("Failed to set goal amount"))
                 }
@@ -188,7 +202,7 @@ internal class CalendarViewModel @Inject constructor(
     fun startTimer(entryId: Long, date: LocalDate) {
         viewModelScope.launch {
             runCatching {
-                calendarData.startTimer(entryId, date, System.currentTimeMillis())
+                startTimer(entryId, date, System.currentTimeMillis())
             }.onFailure {
                 _events.tryEmit(CalendarUiEvent.Error("Failed to start timer"))
             }
@@ -198,7 +212,7 @@ internal class CalendarViewModel @Inject constructor(
     fun finishTimer(entryId: Long, date: LocalDate, actualMinutes: Int) {
         viewModelScope.launch {
             runCatching {
-                calendarData.finishTimer(
+                finishTimer(
                     entryId = entryId,
                     date = date,
                     endedAtMs = System.currentTimeMillis(),
@@ -210,83 +224,9 @@ internal class CalendarViewModel @Inject constructor(
         }
     }
 
-
-    private fun observeModeAndVisibleDate() {
-        viewModelScope.launch {
-            combine(_mode, _visibleDate) { mode, date -> mode to date }
-                .distinctUntilChanged()
-                .collect { (mode, date) ->
-                    when (mode) {
-                        CalendarMode.TIMELINE -> {
-                            timelineWindow = timelineWindow(date, timelineConfig)
-                            observeTimeline()
-                        }
-
-                        else -> observeDays(date, mode)
-                    }
-                }
-        }
-    }
-
-    private fun observeMarkedDates() {
-        viewModelScope.launch {
-            _visibleDate
-                .collect { date ->
-                    if (!markedDatesStoreStarted) {
-                        markedDatesStore.start(date)
-                        markedDatesStoreStarted = true
-                    } else {
-                        markedDatesStore.setAnchor(date)
-                    }
-                }
-        }
-        viewModelScope.launch {
-            markedDatesStore.marked.collect { marks -> _marks.value = marks }
-        }
-    }
-
-    private fun reload() {
-        when (_mode.value) {
-            CalendarMode.TIMELINE -> observeTimeline()
-            else -> observeDays(_visibleDate.value, _mode.value)
-        }
-    }
-
-    private fun observeDays(date: LocalDate, mode: CalendarMode) {
-        daysJob?.cancel()
-        daysJob = viewModelScope.launch {
-            val range = calendarRange(date, mode, weekFields) ?: return@launch
-            calendarData.observeRangeDays(range.start, range.endInclusive)
-                .catch { t -> _events.tryEmit(CalendarUiEvent.Error(t.message ?: "Load error")) }
-                .collect { days -> _days.value = days }
-        }
-    }
-
-    private fun observeTimeline() {
-        timelineJob?.cancel()
-        timelineJob = viewModelScope.launch {
-            val window = timelineWindow
-            calendarData.observeRangeDays(window.start, window.end)
-                .catch { t ->
-                    _events.tryEmit(CalendarUiEvent.Error(t.message ?: "Load error"))
-                }
-                .collect { days -> _days.value = days }
-        }
-    }
-
-    private fun persistState() {
-        viewModelScope.launch {
-            _selectedDate
-                .collect { savedStateHandle[keyDate] = it.toString() }
-        }
-        viewModelScope.launch {
-            _mode
-                .collect { savedStateHandle[keyMode] = it.name }
-        }
-    }
-
     companion object {
-        private const val RANGE_YEARS_BACK = 1L
-        private const val RANGE_YEARS_FORWARD = 2L
+        private const val KEY_MODE = "calendar.mode"
+        private const val KEY_SELECTED_DATE = "calendar.selectedDate"
+        private const val KEY_VISIBLE_DATE = "calendar.visibleDate"
     }
 }

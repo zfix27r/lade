@@ -1,12 +1,13 @@
 package app.lade.agenda.data.entry
 
+/*
 import app.lade.agenda.api.entry.EntryModel
 import app.lade.agendastore.entry.EntryEntity
 import app.lade.entry.EntryKind
 import java.time.LocalDate
 import java.time.LocalTime
 
-fun EntryEntity.toApi(): EntryModel = EntryModel(
+fun EntryEntity.toUi(): EntryModel = EntryModel(
     id = id,
     entryKind = EntryKind.entries.find { it.storage == kind } ?: EntryKind.NOTE,
     title = title,
@@ -25,7 +26,7 @@ fun EntryEntity.toApi(): EntryModel = EntryModel(
     updatedAtEpochMs = updatedAtEpochMs,
 )
 
-fun EntryModel.toEntity(): EntryEntity = EntryEntity(
+fun EntryModel.toData(): EntryEntity = EntryEntity(
     id = id,
     kind = entryKind.storage,
     title = title,
@@ -44,4 +45,4 @@ fun EntryModel.toEntity(): EntryEntity = EntryEntity(
     updatedAtEpochMs = updatedAtEpochMs,
 )
 
-private fun LocalTime.toMinuteOfDay(): Int = hour * 60 + minute
+private fun LocalTime.toMinuteOfDay(): Int = hour * 60 + minute*/

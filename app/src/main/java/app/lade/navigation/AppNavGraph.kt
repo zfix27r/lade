@@ -15,8 +15,7 @@ import app.lade.draft.api.DraftApi
 import app.lade.more.ui.MoreScreen
 import app.lade.more.ui.internal.backup.BackupScreen
 import app.lade.reminders.ui.DayPartSettingsScreen
-import app.lade.synccalendar.ui.CalendarsStubScreen
-import app.lade.syncdevices.ui.DevicesStubScreen
+import app.lade.syncdevices.DevicesStubScreen
 
 @Composable
 fun AppNavGraph(

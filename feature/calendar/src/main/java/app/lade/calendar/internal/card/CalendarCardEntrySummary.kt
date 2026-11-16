@@ -1,6 +1,5 @@
 package app.lade.calendar.internal.card
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,15 +19,15 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.lade.calendar.R
-import app.lade.entry.ui.icon
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
+import app.lade.ui.entry.icon
 import app.lade.ui.theme.IconSizes
 import app.lade.ui.theme.Row
 import app.lade.ui.theme.Spacing
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun CalendarCardEntrySummary(
-    agenda: CalendarDataFullAgendaModel,
+    agenda: CalendarDataAgendaModel,
     onOpenAgenda: () -> Unit,
     onLongPress: () -> Unit,
     onToggleExpand: () -> Unit,
@@ -79,7 +78,7 @@ internal fun CalendarCardEntrySummary(
             }
         }
 
-        CalendarCardEntryIndicator(
+        CalendarCardAgendaIndicator(
             agenda = agenda,
             onToggleExpand = onToggleExpand,
         )

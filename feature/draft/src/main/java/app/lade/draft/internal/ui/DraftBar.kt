@@ -30,7 +30,7 @@ import java.time.LocalDate
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun DraftBar(
-    defaultDate: StateFlow<LocalDate>,
+    selectedDateProvider: () -> LocalDate?,
     modifier: Modifier = Modifier,
     viewModel: DraftBarViewModel = hiltViewModel(),
 ) {
@@ -41,8 +41,9 @@ internal fun DraftBar(
     val isImeVisible = WindowInsets.isImeVisible
     val isEditing = lifecycle.phase == DraftPhase.EDIT
 
-    LaunchedEffect(Unit) {
-        viewModel.setDefaultDate(defaultDate.value)
+    val defaultDate = selectedDateProvider()
+    LaunchedEffect(defaultDate) {
+        viewModel.setDefaultDate(defaultDate)
     }
 
     LaunchedEffect(isImeVisible) {

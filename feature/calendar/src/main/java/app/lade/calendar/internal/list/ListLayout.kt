@@ -9,44 +9,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.Dp
 import app.lade.calendar.api.config.CalendarConfig
-import app.lade.calendar.api.config.DefaultCalendarConfig
-import app.lade.calendar.internal.main.CalendarModeActions
+import app.lade.calendar.internal.main.CalendarActions
+import app.lade.calendar.internal.main.CalendarUiState
 import app.lade.calendar.internal.strip.CalendarStripView
 import app.lade.calendar.internal.strip.rememberStripHostState
-import app.lade.calendardata.api.models.CalendarDataModel
 import kotlinx.coroutines.flow.StateFlow
-import java.time.LocalDate
-import java.time.temporal.WeekFields
 
 @Composable
 internal fun ListLayout(
-    currentDate: StateFlow<LocalDate>,
-    days: StateFlow<List<CalendarDataModel>>,
-    marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
-    actions: CalendarModeActions,
+    uiState: StateFlow<CalendarUiState>,
+    uiActions: CalendarActions,
+    config: CalendarConfig,
     modifier: Modifier = Modifier,
-    config: CalendarConfig = DefaultCalendarConfig,
 ) {
     val listState = rememberLazyListState()
-    val panelHeight = config.list.bottomPaddingForInputBar
-
-    val density = LocalDensity.current
-    val locale = LocalLocale.current.platformLocale
-    val weekFields = remember(locale) { WeekFields.of(locale) }
-    val fullScrollPx = with(density) {
-        (config.strip.rowHeight * config.strip.scrollRows).toPx()
-    }
 
     val host = rememberStripHostState(
-        currentDate = currentDate,
-        config = config.strip,
         listState = listState,
-        weekFields = weekFields,
-        fullScrollPx = fullScrollPx,
+        uiState = uiState,
+        config = config.strip,
     )
 
     val topOffsetProvider: () -> Dp = remember(host) {
@@ -60,11 +43,11 @@ internal fun ListLayout(
     Box(modifier = modifier.fillMaxSize()) {
         CalendarStripView(
             host = host,
-            currentDate = currentDate,
+            currentDate = uiState,
             days = days,
             marks = marks,
-            actions = actions,
-            onDateSelected = actions.onDateSelected,
+            actions = uiActions,
+            onDateSelected = uiActions.onSelectedDateChange,
             config = config.strip,
             modifier = Modifier
                 .fillMaxWidth()
@@ -79,13 +62,12 @@ internal fun ListLayout(
             ListContent(
                 days = days,
                 topOffsetProvider = topOffsetProvider,
-                config = config.list,
-                panelHeight = panelHeight,
                 listState = listState,
-                onOpenAgenda = actions.onOpenAgenda,
-                onEntryLongPress = actions.onEntryLongPress,
-                onGoalToggle = actions.onGoalToggle,
-                onGoalValueChange = actions.onGoalValueChange,
+                navToAgendaByEntryId = uiActions.navToAgenda,
+                onEntryLongPress = uiActions.onEntryLongPress,
+                onGoalToggle = uiActions.onGoalToggle,
+                onGoalValueChange = uiActions.onGoalValueChange,
+                config = config.list,
                 modifier = Modifier.fillMaxSize(),
             )
         }

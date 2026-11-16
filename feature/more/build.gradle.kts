@@ -24,7 +24,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
     implementation(project(":db:agenda"))
     implementation(project(":feature:backup"))
 

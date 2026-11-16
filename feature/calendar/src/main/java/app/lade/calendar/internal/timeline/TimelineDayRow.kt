@@ -10,12 +10,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import app.lade.calendar.api.config.CalendarConfig
 import app.lade.calendar.api.config.DefaultCalendarConfig
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import java.time.LocalDate
 
 @Composable
 internal fun TimelineDayRow(
-    day: CalendarDataModel,
+    day: CalendarDataAgendaModel,
     isToday: Boolean,
     onOpenAgenda: (LocalDate, CalendarDataFullAgendaModel) -> Unit,
     onGoalToggle: (Long, LocalDate, Long) -> Unit,

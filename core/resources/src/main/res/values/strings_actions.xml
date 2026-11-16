@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="action_back">Назад</string>
+	<string name="action_add">Добавить</string>
+	<string name="action_delete">Удалить</string>
+	<string name="action_archive">Архив</string>
+	<string name="action_save">Сохранить</string>
+	<string name="action_ok">OK</string>
+	<string name="action_cancel">Отмена</string>
+	<string name="action_clear">Сброс</string>
+	<string name="action_clear_field">Очистить</string>
+	<string name="action_select">Выберите</string>
+
+</resources>

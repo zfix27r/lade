@@ -1,8 +1,8 @@
 package app.lade.humanize.internal
 
 import android.content.Context
-import app.lade.goal.GoalUnit
-import app.lade.entry.EntryKind
+import app.lade.domain.models.GoalUnit
+import app.lade.domain.models.EntryKind
 import app.lade.humanize.api.Humanize
 import app.lade.humanize.api.Humanized
 import app.lade.humanize.internal.alarm.AlarmHumanize

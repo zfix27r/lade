@@ -1,7 +1,7 @@
 package app.lade.agendaui.internal
 
 import app.lade.agenda.api.entry.EntryModel
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.humanize.api.Humanize
 import java.time.LocalDate
 

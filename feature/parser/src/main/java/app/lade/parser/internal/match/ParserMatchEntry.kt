@@ -1,6 +1,6 @@
 package app.lade.parser.internal.match
 
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 
 internal data class ParserMatchEntry(
     val systemKey: String,

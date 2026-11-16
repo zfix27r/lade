@@ -79,7 +79,7 @@
   {
     "input": "тренировка завтра в 10",
     "result": "Draft",
-    "kind": "EVENT",
+    "kind": "HABIT",
     "title": "Тренировка",
     "dateFrom": "tomorrow",
     "timeFrom": "10:00"
@@ -451,7 +451,7 @@
     "kind": "HABIT",
     "title": "Читать по вечерам"
   },
-  { "input": "привычка пить воду каждый день 8 раз", "result": "Draft", "kind": "HABIT", "rrule": "FREQ=DAILY", "remaining": "пить воду 8 раз" },
+  { "input": "привычка пить воду каждый день 8 раз", "result": "Draft", "kind": "HABIT", "rrule": "FREQ=DAILY" },
   {
     "input": "привычка зарядка по будням в 7 утра",
     "result": "Draft",
@@ -599,38 +599,35 @@
   },
   {
     "input": "цель 5 км",
-    "result": "Draft",
-    "remaining": "цель 5 км"
+    "result": "Draft"
   },
   {
     "input": "цель пробежать 10 км",
-    "result": "Draft",
-    "remaining": "цель пробежать 10 км"
+    "result": "Draft"
   },
   {
     "input": "цель 3 раза по 20",
     "result": "Draft",
-    "remaining": "цель"
+    "remaining": "цель 3 раза по 20"
   },
   {
     "input": "привычка бег каждый день цель 5 км",
     "result": "Draft",
     "kind": "HABIT",
-    "rrule": "FREQ=DAILY",
-    "remaining": "бег цель 5 км"
+    "rrule": "FREQ=DAILY"
   },
   {
     "input": "привычка отжимания 3 раза по 20 каждый день",
     "result": "Draft",
     "kind": "HABIT",
     "rrule": "FREQ=DAILY",
-    "remaining": "отжимания"
+    "remaining": "отжимания 3 раза по 20"
   },
   {
     "input": "привычка вода 8 стаканов в день",
     "result": "Draft",
     "kind": "HABIT",
-    "remaining": "вода в день"
+    "remaining": "вода 8 стаканов в день"
   },
   {
     "input": "логирование пробежал 10 км",

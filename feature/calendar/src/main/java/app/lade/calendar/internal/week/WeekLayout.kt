@@ -30,10 +30,10 @@ import app.lade.calendar.internal.dates.buildCalendarDatesStyle
 import app.lade.calendar.internal.drag.CalendarDragBehavior
 import app.lade.calendar.internal.drag.CalendarDragContainer
 import app.lade.calendar.internal.drag.CalendarDragDirection
-import app.lade.calendar.internal.main.CalendarModeActions
+import app.lade.calendar.internal.main.CalendarActions
 import app.lade.calendar.internal.week.data.GRID_HOUR_FROM
 import app.lade.calendar.internal.week.data.GRID_HOUR_TO
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
@@ -42,8 +42,8 @@ internal fun WeekLayout(
     visibleDate: StateFlow<LocalDate>,
     selectedDate: StateFlow<LocalDate>,
     weeks: StateFlow<List<CalendarDatesWeekModel>>,
-    days: StateFlow<List<CalendarDataModel>>,
-    actions: CalendarModeActions,
+    days: StateFlow<List<CalendarDataAgendaModel>>,
+    actions: CalendarActions,
     modifier: Modifier = Modifier,
     config: CalendarConfig = DefaultCalendarConfig,
 ) {
@@ -95,7 +95,7 @@ internal fun WeekLayout(
                 CalendarDatesWeekRow(
                     week = currentWeek,
                     selectedDate = selected,
-                    onDateClick = actions.onDateSelected,
+                    onDateClick = actions.onSelectedDateChange,
                     style = stripStyle,
                     modifier = Modifier
                         .align(Alignment.TopStart)
@@ -142,7 +142,7 @@ internal fun WeekLayout(
                         agendasByDate = agendasByDate,
                         today = today,
                         selectedDate = visible,
-                        onOpenDay = actions.onDateSelected,
+                        onOpenDay = actions.onSelectedDateChange,
                         config = config.week,
                         modifier = Modifier
                             .fillMaxWidth()

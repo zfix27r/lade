@@ -19,7 +19,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
     implementation(project(":core:database"))
     implementation(project(":db:agenda-store"))
 

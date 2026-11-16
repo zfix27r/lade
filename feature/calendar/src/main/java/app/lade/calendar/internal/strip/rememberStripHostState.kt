@@ -6,28 +6,47 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
 import app.lade.calendar.api.config.StripConfig
+import app.lade.calendar.internal.main.CalendarUiState
 import app.lade.calendar.internal.strip.data.StripStateHolder
 import app.lade.calendar.internal.strip.data.stripWeeks
 import app.lade.calendar.internal.strip.layout.StripLayout
 import app.lade.calendar.internal.strip.swipe.StripSwipeGesture
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import java.time.LocalDate
+import kotlinx.coroutines.flow.map
 import java.time.temporal.WeekFields
 
 @Composable
 internal fun rememberStripHostState(
-    currentDate: StateFlow<LocalDate>,
-    config: StripConfig,
     listState: LazyListState,
-    weekFields: WeekFields,
-    fullScrollPx: Float,
+    uiState: StateFlow<CalendarUiState>,
+    config: StripConfig,
 ): StripHostState {
-    val holder = remember { StripStateHolder(initialDate = currentDate.value) }
 
-    LaunchedEffect(holder, currentDate) {
-        snapshotFlow { currentDate.value }
+    val locale = LocalLocale.current.platformLocale
+    val weekFields = remember(locale) { WeekFields.of(locale) }
+
+    val density = LocalDensity.current
+    val fullScrollPx = with(density) {
+        (config.rowHeight * config.scrollRows).toPx()
+    }
+
+    val initialDate = remember { uiState.value.visibleDate }
+    val dateFlow = remember(uiState) {
+        uiState.map { it?.visibleDate ?: it?.selectedDate }
+            .distinctUntilChanged()
+    }
+
+    val holder = remember {
+        StripStateHolder(initialDate = uiState.value.visibleDate)
+    }
+
+    LaunchedEffect(holder, uiState) {
+        uiState
+            .map { it.visibleDate }
             .distinctUntilChanged()
             .collect { holder.followCalendarDate(it) }
     }

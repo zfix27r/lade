@@ -1,6 +1,6 @@
 package app.lade.draftdata
 
-import app.lade.goal.GoalUnit
+import app.lade.domain.models.GoalUnit
 
 data class DraftGoal(
     val id: Long = 0L,

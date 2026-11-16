@@ -34,8 +34,8 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.lade.entry.EntryKind
-import app.lade.entry.ui.label
+import app.lade.domain.models.EntryKind
+import app.lade.ui.entry.label
 import app.lade.resources.R
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

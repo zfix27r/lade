@@ -1,5 +1,6 @@
 package app.lade.agenda.data
 
+/*
 import app.lade.agenda.api.AgendaApi
 import app.lade.agenda.api.Result
 import app.lade.agenda.api.agenda.AgendaError
@@ -158,4 +159,4 @@ class AgendaApiImpl @Inject constructor(
             ?.let { return Result.Failure(it) }
         return Result.Success(seriesStore.apply(entry, date, scope, draft))
     }
-}
+}*/

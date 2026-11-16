@@ -17,17 +17,17 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import app.lade.calendar.api.config.CalendarConfig
 import app.lade.calendar.api.config.DefaultCalendarConfig
-import app.lade.calendar.internal.main.CalendarModeActions
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendar.internal.main.CalendarActions
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
 @Composable
 internal fun TimelineLayout(
     currentDate: StateFlow<LocalDate>,
-    days: StateFlow<List<CalendarDataModel>>,
+    days: StateFlow<List<CalendarDataAgendaModel>>,
     marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
-    actions: CalendarModeActions,
+    actions: CalendarActions,
     modifier: Modifier = Modifier,
     config: CalendarConfig = DefaultCalendarConfig,
 ) {
@@ -63,7 +63,7 @@ internal fun TimelineLayout(
                 TimelineDayRow(
                     day = day,
                     isToday = day.date == today,
-                    onOpenAgenda = actions.onOpenAgenda,
+                    onOpenAgenda = actions.navToAgenda,
                     onGoalToggle = actions.onGoalToggle,
                     onGoalValueChange = actions.onGoalValueChange,
                     onEntryLongPress = actions.onEntryLongPress,

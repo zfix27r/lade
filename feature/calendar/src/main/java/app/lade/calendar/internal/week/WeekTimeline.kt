@@ -21,7 +21,7 @@ import app.lade.calendar.internal.dates.CalendarDatesWeekModel
 import app.lade.calendar.internal.week.data.GRID_HOUR_FROM
 import app.lade.calendar.internal.week.data.GRID_HOUR_TO
 import app.lade.calendar.internal.week.data.coversHour
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import java.time.LocalDate
 
 @Composable

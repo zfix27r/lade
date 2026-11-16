@@ -1,7 +1,7 @@
 package app.lade.humanize.api
 
-import app.lade.entry.EntryKind
-import app.lade.goal.GoalUnit
+import app.lade.domain.models.EntryKind
+import app.lade.domain.models.GoalUnit
 import java.time.LocalDate
 import java.time.LocalTime
 

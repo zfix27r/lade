@@ -3,10 +3,10 @@ package app.lade.draft.internal.data
 import app.lade.agenda.api.agenda.AgendaModel
 import app.lade.agenda.api.entry.EntryModel
 import app.lade.agenda.api.goal.GoalModel
-import app.lade.goal.GoalUnit
+import app.lade.domain.models.GoalUnit
 import app.lade.draftdata.DraftGoal
 import app.lade.draftdata.DraftModel
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 
 internal fun AgendaModel.toDraft(): DraftModel = DraftModel(
     entryId = entry.id,

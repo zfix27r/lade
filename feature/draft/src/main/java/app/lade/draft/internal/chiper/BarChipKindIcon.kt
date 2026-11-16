@@ -5,8 +5,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lade.entry.EntryKind
-import app.lade.entry.ui.icon
+import app.lade.domain.models.EntryKind
+import app.lade.ui.entry.icon
 import app.lade.ui.theme.IconSizes
 
 @Composable

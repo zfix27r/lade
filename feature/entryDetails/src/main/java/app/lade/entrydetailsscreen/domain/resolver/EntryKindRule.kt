@@ -1,6 +1,6 @@
 package app.lade.entrydetailsscreen.domain.resolver
 
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 
 interface EntryKindRule {
     fun resolve(input: EntryKindInput): EntryKind?

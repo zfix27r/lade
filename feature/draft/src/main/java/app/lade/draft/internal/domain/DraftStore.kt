@@ -6,7 +6,6 @@ import app.lade.draftdata.DraftAlarm
 import app.lade.draftdata.DraftGoal
 import app.lade.draftdata.DraftModel
 import app.lade.draftdata.DraftReminder
-import app.lade.entry.EntryModel
 import app.lade.entry.EntryKindResolver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -196,14 +195,11 @@ internal class DraftStore @Inject constructor(
 
     private fun recomputeKind(draft: DraftModel): DraftModel {
         val kind = kindResolver.resolve(
-            EntryModel(
-                dateFrom = draft.dateFrom,
-                dateTo = draft.dateTo,
-                timeFrom = draft.timeFrom,
-                timeTo = draft.timeEnd,
-                rrule = draft.rrule,
-                hasGoals = draft.goals.isNotEmpty(),
-            ),
+            dateFrom = draft.dateFrom,
+            dateTo = draft.dateTo,
+            timeFrom = draft.timeFrom,
+            timeTo = draft.timeEnd,
+            rrule = draft.rrule,
         )
         return draft.copy(entryKind = kind)
     }

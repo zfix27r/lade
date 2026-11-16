@@ -1,30 +1,24 @@
 package app.lade.agenda.data.entry
 
-import app.lade.agenda.api.entry.EntryModel
-import app.lade.agendastore.entry.EntryDao
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
-import javax.inject.Inject
-import javax.inject.Singleton
-
+/*
 @Singleton
 class EntryStore @Inject constructor(
     private val entryDao: EntryDao,
 ) {
     fun observeAll(): Flow<List<EntryModel>> =
-        entryDao.observeAll().map { list -> list.map { it.toApi() } }
+        entryDao.observeAll().map { list -> list.map { it.toUi() } }
 
     fun observeArchived(): Flow<List<EntryModel>> =
-        entryDao.observeArchived().map { list -> list.map { it.toApi() } }
+        entryDao.observeArchived().map { list -> list.map { it.toUi() } }
 
     suspend fun getById(id: Long): EntryModel? =
-        entryDao.getById(id)?.toApi()
+        entryDao.getById(id)?.toUi()
 
     suspend fun save(entry: EntryModel): Long {
         return if (entry.id == 0L) {
-            entryDao.insert(entry.toEntity())
+            entryDao.insert(entry.toData())
         } else {
-            entryDao.update(entry.toEntity())
+            entryDao.update(entry.toData())
             entry.id
         }
     }
@@ -38,4 +32,4 @@ class EntryStore @Inject constructor(
         val target = entryDao.getById(entryId) ?: return
         entryDao.update(target.copy(archivedAtEpochMs = null))
     }
-}
+}*/

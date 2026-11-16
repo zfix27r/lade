@@ -2,7 +2,7 @@ package app.lade.agenda.data.entry
 
 import app.lade.agenda.api.entry.EntryError
 import app.lade.agenda.api.entry.EntryModel
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import java.time.LocalTime
 import javax.inject.Inject
 import javax.inject.Singleton

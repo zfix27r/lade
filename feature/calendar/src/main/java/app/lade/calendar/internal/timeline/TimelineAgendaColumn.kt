@@ -12,12 +12,12 @@ import app.lade.calendar.api.config.DefaultCalendarConfig
 import app.lade.calendar.internal.card.CalendarCardEntry
 import app.lade.calendar.internal.card.expandable.CardExpandableKey
 import app.lade.calendar.internal.card.expandable.rememberCardExpandableState
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import java.time.LocalDate
 
 @Composable
 internal fun TimelineAgendaColumn(
-    day: CalendarDataModel,
+    day: CalendarDataAgendaModel,
     onOpenAgenda: (LocalDate, CalendarDataFullAgendaModel) -> Unit,
     onGoalToggle: (Long, LocalDate, Long) -> Unit,
     onGoalValueChange: (Long, LocalDate, Long, Int) -> Unit,

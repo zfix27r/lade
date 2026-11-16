@@ -19,11 +19,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.dp
 import app.lade.calendar.api.config.StripConfig
-import app.lade.calendar.internal.main.CalendarModeActions
+import app.lade.calendar.internal.main.CalendarActions
 import app.lade.calendar.internal.strip.data.stripWeeks
 import app.lade.calendar.internal.strip.swipe.rememberStripSwipeAnimations
 import app.lade.calendar.internal.strip.swipe.stripGesture
-import app.lade.calendardata.api.models.CalendarDataModel
+import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 import java.time.temporal.WeekFields
@@ -32,9 +32,9 @@ import java.time.temporal.WeekFields
 internal fun CalendarStripView(
     host: StripHostState,
     currentDate: StateFlow<LocalDate>,
-    days: StateFlow<List<CalendarDataModel>>,
-    marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
-    actions: CalendarModeActions,
+    days: StateFlow<List<CalendarDataAgendaModel>>,
+    marks: StateFlow<Map<LocalDate, CalendarDataAgendaModel>>,
+    actions: CalendarActions,
     onDateSelected: (LocalDate) -> Unit,
     config: StripConfig,
     modifier: Modifier = Modifier,

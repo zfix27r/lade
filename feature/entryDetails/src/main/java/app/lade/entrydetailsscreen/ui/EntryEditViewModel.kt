@@ -18,7 +18,7 @@ import app.lade.entrydetailsscreen.domain.model.EntryEditEvent
 import app.lade.entrydetailsscreen.domain.model.EntryEditUiState
 import app.lade.entrydetailsscreen.domain.model.GoalDraft
 import app.lade.entrydetailsscreen.domain.resolver.EntryKindResolver
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.schedule.data.TemporalOptions
 import app.lade.schedule.ui.AlarmModeOption
 import app.lade.recurrence.api.RecurrenceDraft

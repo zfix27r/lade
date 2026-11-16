@@ -1,6 +1,6 @@
 package app.lade.entrydetailsscreen.domain.resolver
 
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 
 
 /** Повтор + (goal или явно включённая секция goal) → HABIT. */

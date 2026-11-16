@@ -1,20 +1,17 @@
 package app.lade.calendardata.internal.di
 
-import app.lade.calendardata.api.CalendarDataApi
-import app.lade.calendardata.internal.CalendarDataApiImpl
-import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import java.time.Clock
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-internal abstract class CalendarDataModule {
+internal object CalendarDataModule {
 
-    @Binds
+    @Provides
     @Singleton
-    internal abstract fun bindCalendarDataApi(
-        impl: CalendarDataApiImpl,
-    ): CalendarDataApi
+    fun provideClock(): Clock = Clock.systemDefaultZone()
 }

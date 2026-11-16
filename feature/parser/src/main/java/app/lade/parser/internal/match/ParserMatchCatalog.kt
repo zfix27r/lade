@@ -1,7 +1,7 @@
 package app.lade.parser.internal.match
 
 import android.content.Context
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.json.JSONArray
 import org.json.JSONObject

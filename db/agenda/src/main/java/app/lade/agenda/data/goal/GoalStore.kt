@@ -1,7 +1,7 @@
 package app.lade.agenda.data.goal
 
 import app.lade.agenda.api.goal.GoalModel
-import app.lade.agendastore.goal.GoalDao
+import app.lade.agendastore.dao.GoalDao
 import javax.inject.Inject
 import javax.inject.Singleton
 

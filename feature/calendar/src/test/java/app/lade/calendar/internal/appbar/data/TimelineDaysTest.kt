@@ -1,7 +1,7 @@
 package app.lade.calendar.internal.appbar.data
 
 import app.lade.calendar.internal.data.buildTimelineDays
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import junit.framework.TestCase
 import org.junit.Test
 import java.time.LocalDate

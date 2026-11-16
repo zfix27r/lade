@@ -1,9 +1,10 @@
 package app.lade.agenda.data.series
 
+/*
 import app.lade.agenda.api.entry.EntryModel
 import app.lade.agenda.api.series.SeriesEditDraft
 import app.lade.agenda.api.series.SeriesEditScope
-import app.lade.agenda.data.entry.toEntity
+import app.lade.agenda.data.entry.toData
 import app.lade.agendastore.entry.EntryDao
 import java.time.LocalDate
 import javax.inject.Inject
@@ -27,7 +28,7 @@ class SeriesStore @Inject constructor(
                     endTime = draft.endTime ?: entry.endTime,
                     templateId = draft.templateId ?: entry.templateId,
                 )
-                entryDao.update(updated.toEntity())
+                entryDao.update(updated.toData())
                 updated.id
             }
             SeriesEditScope.THIS_DAY_ONLY -> {
@@ -42,8 +43,8 @@ class SeriesStore @Inject constructor(
                     rrule = null,
                     createdAtEpochMs = System.currentTimeMillis(),
                 )
-                entryDao.insert(single.toEntity())
+                entryDao.insert(single.toData())
             }
         }
     }
-}
+}*/

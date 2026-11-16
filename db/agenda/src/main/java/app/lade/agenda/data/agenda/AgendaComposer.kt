@@ -1,7 +1,8 @@
 package app.lade.agenda.data.agenda
 
+/*
 import app.lade.agenda.api.agenda.AgendaModel
-import app.lade.agenda.data.entry.toApi
+//import app.lade.agenda.data.entry.toUi
 import app.lade.agenda.data.goal.toApi
 import app.lade.agenda.data.log.toApi
 import app.lade.agendastore.entry.EntryDao
@@ -21,7 +22,7 @@ class AgendaComposer @Inject constructor(
     private val dayProjector: AgendaDayProjector,
 ) {
     suspend fun get(entryId: Long, date: LocalDate?): AgendaModel? {
-        val entry = entryDao.getById(entryId)?.toApi() ?: return null
+        val entry = entryDao.getById(entryId)?.toUi() ?: return null
         val goals = goalDao.getByEntryId(entryId).map { it.toApi() }
         val logs = if (date != null) {
             logDao.getByEntryAndDay(entryId, date.toEpochDay()).map { it.toApi() }
@@ -46,7 +47,7 @@ class AgendaComposer @Inject constructor(
             val goalsByEntry = goals.groupBy { it.entryId }
             val logsByEntry = logs.groupBy { it.entryId }
             entries.mapNotNull { entry ->
-                val entryModel = entry.toApi()
+                val entryModel = entry.toUi()
                 if (!dayProjector.appliesTo(entryModel, date)) return@mapNotNull null
                 AgendaModel(
                     date = date,
@@ -74,7 +75,7 @@ class AgendaComposer @Inject constructor(
             while (!date.isAfter(to)) {
                 val epochDay = date.toEpochDay()
                 entries.forEach { entry ->
-                    val entryModel = entry.toApi()
+                    val entryModel = entry.toUi()
                     if (!dayProjector.appliesTo(entryModel, date)) return@forEach
                     val entryLogs = logsByEntry[entry.id].orEmpty()
                         .filter { it.epochDay == epochDay }
@@ -91,4 +92,4 @@ class AgendaComposer @Inject constructor(
             result
         }
     }
-}
+}*/

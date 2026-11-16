@@ -7,7 +7,7 @@ import app.lade.parser.api.ParserModel
 import app.lade.draft.internal.chat.chip.domain.ChipKey
 import app.lade.draftdata.DraftGoal
 import app.lade.draftdata.DraftModel
-import app.lade.goal.GoalUnit
+import app.lade.domain.models.GoalUnit
 import java.time.LocalDate
 import java.time.LocalTime
 

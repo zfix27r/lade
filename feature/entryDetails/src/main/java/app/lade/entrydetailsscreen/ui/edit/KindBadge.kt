@@ -14,8 +14,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import app.lade.entry.EntryKind
-import app.lade.entry.ui.label
+import app.lade.domain.models.EntryKind
+import app.lade.ui.entry.label
 import app.lade.resources.R
 
 @Composable

@@ -24,20 +24,12 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
-    implementation(project(":core:ui"))
+    //implementation(project(":db:agenda"))
+    //implementation(project(":feature:draft-data"))
+    //implementation(project(":core:ui"))
 
-    implementation(project(":db:agenda"))
-    implementation(project(":db:chat-store"))
-
-
-    implementation(project(":feature:categories"))
-    implementation(project(":feature:reminders"))
-    implementation(project(":feature:scenarios"))
+    implementation(project(":core:domain"))
     implementation(project(":feature:recurrence"))
-    implementation(project(":feature:daypart"))
-
-    implementation(project(":feature:draft-data"))
 
     implementation(libs.androidx.core.ktx)
 

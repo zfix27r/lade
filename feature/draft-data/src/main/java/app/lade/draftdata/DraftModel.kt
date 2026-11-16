@@ -1,6 +1,6 @@
 package app.lade.draftdata
 
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import java.time.LocalDate
 import java.time.LocalTime
 

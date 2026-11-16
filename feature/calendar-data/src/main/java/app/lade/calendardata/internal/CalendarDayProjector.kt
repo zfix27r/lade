@@ -1,14 +1,14 @@
 package app.lade.calendardata.internal
 
-import app.lade.agendastore.entry.EntryEntity
-import app.lade.entry.EntryKind
+import app.lade.agendastore.entities.EntryEntity
+import app.lade.domain.models.EntryKind
 import app.lade.recurrence.api.RecurrenceEngine
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-internal class CalendarDayProjector @Inject constructor(
+class CalendarDayProjector @Inject constructor(
     private val recurrenceEngine: RecurrenceEngine,
 ) {
     fun appliesTo(entry: EntryEntity, date: LocalDate): Boolean {
@@ -23,8 +23,8 @@ internal class CalendarDayProjector @Inject constructor(
     }
 
     private fun appliesNote(entry: EntryEntity, date: LocalDate): Boolean {
-        val from = entry.dateFromEpochDay?.let(LocalDate::ofEpochDay) ?: return false
-        val to = entry.dateToEpochDay?.let(LocalDate::ofEpochDay)
+        val from = entry.dateTimeFrom.let(LocalDate::ofEpochDay) ?: return false
+        val to = entry.dateTimeTo?.let(LocalDate::ofEpochDay)
         val rrule = entry.rrule
 
         if (rrule.isNullOrBlank()) {
@@ -41,8 +41,8 @@ internal class CalendarDayProjector @Inject constructor(
     }
 
     private fun appliesSchedule(entry: EntryEntity, date: LocalDate): Boolean {
-        val from = entry.dateFromEpochDay?.let(LocalDate::ofEpochDay) ?: return false
-        val to = entry.dateToEpochDay?.let(LocalDate::ofEpochDay)
+        val from = entry.dateTimeFrom.let(LocalDate::ofEpochDay) ?: return false
+        val to = entry.dateTimeTo?.let(LocalDate::ofEpochDay)
         val rrule = entry.rrule
 
         if (rrule.isNullOrBlank()) {
@@ -60,15 +60,15 @@ internal class CalendarDayProjector @Inject constructor(
 
     private fun appliesHabit(entry: EntryEntity, date: LocalDate): Boolean {
         val rrule = entry.rrule ?: return false
-        val anchor = entry.dateFromEpochDay?.let(LocalDate::ofEpochDay) ?: RRULE_ANCHOR
+        val anchor = entry.dateTimeFrom.let(LocalDate::ofEpochDay) ?: RRULE_ANCHOR
         return recurrenceEngine.isDue(rrule, date, dtStart = anchor)
     }
 
     private fun appliesTask(entry: EntryEntity, date: LocalDate): Boolean {
-        val due = entry.dateFromEpochDay?.let(LocalDate::ofEpochDay) ?: return false
+        val due = entry.dateTimeFrom.let(LocalDate::ofEpochDay) ?: return false
         val rrule = entry.rrule
         if (rrule.isNullOrBlank()) {
-            val to = entry.dateToEpochDay?.let(LocalDate::ofEpochDay)
+            val to = entry.dateTimeFrom.let(LocalDate::ofEpochDay)
             return if (to == null) {
                 date == due
             } else {
@@ -76,13 +76,13 @@ internal class CalendarDayProjector @Inject constructor(
             }
         }
         if (date.isBefore(due)) return false
-        entry.dateToEpochDay?.let { if (date.isAfter(LocalDate.ofEpochDay(it))) return false }
+        entry.dateTimeFrom.let { if (date.isAfter(LocalDate.ofEpochDay(it))) return false }
         return recurrenceEngine.isDue(rrule, date, dtStart = due)
     }
 
     private fun appliesEvent(entry: EntryEntity, date: LocalDate): Boolean {
-        val from = entry.dateFromEpochDay?.let(LocalDate::ofEpochDay) ?: return false
-        val to = entry.dateToEpochDay?.let(LocalDate::ofEpochDay)
+        val from = entry.dateTimeFrom.let(LocalDate::ofEpochDay) ?: return false
+        val to = entry.dateTimeTo?.let(LocalDate::ofEpochDay)
         val rrule = entry.rrule
 
         if (rrule.isNullOrBlank()) {

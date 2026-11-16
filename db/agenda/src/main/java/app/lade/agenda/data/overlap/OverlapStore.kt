@@ -1,10 +1,11 @@
 package app.lade.agenda.data.overlap
 
+/*
 import app.lade.agenda.api.entry.EntryModel
 import app.lade.agenda.api.overlap.OverlapModel
 import app.lade.agenda.api.overlap.OverlapChoice
 import app.lade.agenda.api.overlap.OverlapResult
-import app.lade.agenda.data.entry.toEntity
+import app.lade.agenda.data.entry.toData
 import app.lade.agendastore.entry.EntryDao
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -33,10 +34,10 @@ class OverlapStore @Inject constructor(
                     cutStart = overlapModel.covered.start,
                     cutEnd = overlapModel.covered.end,
                 )
-                val primaryId = entryDao.insert(split.primary.toEntity())
-                val secondaryId = split.secondary?.let { entryDao.insert(it.toEntity()) }
+                val primaryId = entryDao.insert(split.primary.toData())
+                val secondaryId = split.secondary?.let { entryDao.insert(it.toData()) }
                 OverlapResult.SplitApplied(primaryId, secondaryId)
             }
         }
     }
-}
+}*/

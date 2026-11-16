@@ -5,7 +5,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lade.calendar.internal.main.CalendarMode
+import app.lade.calendar.api.config.main.CalendarMode
 import app.lade.ui.profile.ProfileButton
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate

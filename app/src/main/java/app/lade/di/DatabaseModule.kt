@@ -1,9 +1,9 @@
 package app.lade.di
 
 import android.content.Context
-import app.lade.agendastore.entry.EntryDao
-import app.lade.agendastore.goal.GoalDao
-import app.lade.agendastore.log.LogDao
+import app.lade.agendastore.dao.EntryDao
+import app.lade.agendastore.dao.GoalDao
+import app.lade.agendastore.dao.LogDao
 import app.lade.categorystore.CategoryDao
 import app.lade.chatstore.ChatDictDao
 import app.lade.chatstore.ChatMessageDao

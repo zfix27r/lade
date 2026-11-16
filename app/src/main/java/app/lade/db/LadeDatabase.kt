@@ -8,12 +8,12 @@ import app.lade.chatstore.ChatDictDao
 import app.lade.chatstore.ChatDictEntity
 import app.lade.chatstore.ChatMessageDao
 import app.lade.chatstore.ChatMessageEntity
-import app.lade.agendastore.entry.EntryDao
-import app.lade.agendastore.entry.EntryEntity
-import app.lade.agendastore.goal.GoalDao
-import app.lade.agendastore.goal.GoalEntity
-import app.lade.agendastore.log.LogDao
-import app.lade.agendastore.log.LogEntity
+import app.lade.agendastore.dao.EntryDao
+import app.lade.agendastore.entities.EntryEntity
+import app.lade.agendastore.dao.GoalDao
+import app.lade.agendastore.entities.GoalEntity
+import app.lade.agendastore.dao.LogDao
+import app.lade.agendastore.entities.LogEntity
 
 @Database(
 	entities = [
@@ -24,7 +24,7 @@ import app.lade.agendastore.log.LogEntity
 		GoalEntity::class,
 		LogEntity::class,
 	],
-	version = 15,
+	version = 16,
 	exportSchema = false,
 )
 abstract class LadeDatabase : RoomDatabase() {

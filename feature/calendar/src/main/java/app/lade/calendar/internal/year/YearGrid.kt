@@ -16,8 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import app.lade.calendar.api.config.CalendarConfig
-import app.lade.calendar.api.config.DefaultCalendarConfig
-import app.lade.calendar.internal.main.CalendarModeActions
+import app.lade.calendar.internal.main.CalendarActions
+import app.lade.calendar.internal.main.CalendarUiState
 import app.lade.resources.R
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
@@ -28,22 +28,24 @@ import java.util.Locale
 
 @Composable
 internal fun YearGrid(
-    currentDate: StateFlow<LocalDate>,
-    marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
-    actions: CalendarModeActions,
+    uiState: StateFlow<CalendarUiState>,
+    actions: CalendarActions,
     modifier: Modifier = Modifier,
-    config: CalendarConfig = DefaultCalendarConfig,
+    config: CalendarConfig,
 ) {
     val locale = remember { Locale.getDefault() }
     val today = remember { LocalDate.now() }
-    val date by currentDate.collectAsState()
-    val marksValue by marks.collectAsState()
-    val year = date.year
+
+    val state by uiState.collectAsState()
+    val year = state.visibleDate.year
+
     val months = remember(year) { Month.entries.map { YearMonth.of(year, it) } }
-    val monthsWithEntries = marksValue
-        .filter { it.value.total > 0 }
-        .map { YearMonth.from(it.key) }
-        .toSet()
+    val monthsWithEntries = remember(state.days, year) {
+        state.days
+            .filter { it.agendas.isNotEmpty() }
+            .map { YearMonth.from(it.date) }
+            .toSet()
+    }
 
     Column(
         modifier = modifier

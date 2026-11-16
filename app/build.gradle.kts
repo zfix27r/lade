@@ -13,10 +13,8 @@ fun countTaskWaveFiles(): Int {
 	)
 	return roots.sumOf { root ->
 		if (!root.isDirectory) 0
-		else root.walkTopDown()
-			.filter { it.isFile && it.name.matches(Regex("""tasks-v\d+\.md""")) }
-			.count()
-	}.coerceAtLeast(1)
+		else root.walkTopDown().count { it.isFile && it.name.matches(Regex("""tasks-v\d+\.md""")) }
+    }.coerceAtLeast(1)
 }
 
 android {
@@ -64,32 +62,24 @@ tasks.named("preBuild") {
 dependencies {
 
 	implementation(project(":core:database"))
-	implementation(project(":core:resources"))
-	implementation(project(":core:ui"))
+    implementation(project(":core:ui"))
 
 	implementation(project(":db:agenda"))
-	implementation(project(":db:category-store"))
-	implementation(project(":db:chat-store"))
-    implementation(project(":db:agenda-store"))
+	implementation(project(":db:agenda-store"))
     implementation(project(":feature:draft"))
-
 
     implementation(project(":feature:analytics"))
 	implementation(project(":feature:calendar"))
-	implementation(project(":feature:categories"))
-    implementation(project(":feature:parser"))
+	implementation(project(":feature:parser"))
     implementation(project(":feature:entryDetails"))
 	implementation(project(":feature:feed"))
 	implementation(project(":feature:habits"))
 	implementation(project(":feature:more"))
 	implementation(project(":feature:notifications"))
-	implementation(project(":feature:reminders"))
-	implementation(project(":feature:scenarios"))
 	implementation(project(":feature:settings"))
 	implementation(project(":feature:synccalendar"))
 	implementation(project(":feature:syncdevices"))
 	implementation(project(":feature:recurrence"))
-	implementation(project(":feature:time"))
 
 	implementation(libs.androidx.core.ktx)
 	implementation(libs.androidx.lifecycle.runtime.ktx)

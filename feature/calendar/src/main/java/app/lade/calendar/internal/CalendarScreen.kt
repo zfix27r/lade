@@ -12,13 +12,10 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -29,10 +26,9 @@ import app.lade.agendaui.internal.AgendaDetailScreen
 import app.lade.calendar.api.config.CalendarConfig
 import app.lade.calendar.api.config.DefaultCalendarConfig
 import app.lade.calendar.internal.appbar.AppBarView
-import app.lade.calendar.internal.main.CalendarMode
-import app.lade.calendar.internal.main.CalendarModeActions
+import app.lade.calendar.api.config.main.CalendarMode
+import app.lade.calendar.internal.main.CalendarActions
 import app.lade.calendar.internal.main.CalendarModeContent
-import app.lade.calendar.internal.main.CalendarUiEvent
 import app.lade.draft.api.DraftApi
 import app.lade.draft.api.DraftHost
 import app.lade.draft.api.DraftPhase
@@ -42,7 +38,6 @@ import app.lade.ui.share.shareBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,8 +48,6 @@ internal fun CalendarScreen(
     config: CalendarConfig = DefaultCalendarConfig,
     viewModel: CalendarViewModel = hiltViewModel(),
 ) {
-    var selectedEntry by remember { mutableStateOf<Pair<LocalDate, CalendarDataFullAgendaModel>?>(null) }
-    var openedEntry by remember { mutableStateOf<Pair<LocalDate, CalendarDataFullAgendaModel>?>(null) }
     val view = LocalView.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -66,21 +59,13 @@ internal fun CalendarScreen(
     val draftPhase by draftApi.phase.collectAsStateWithLifecycle()
     val draftIsEditing = draftPhase == DraftPhase.EDIT
 
-    LaunchedEffect(Unit) {
-        viewModel.events.collect { event ->
-            when (event) {
-                is CalendarUiEvent.Error -> snackbarHostState.showSnackbar(event.message)
-            }
-        }
-    }
-
     val actions = remember(viewModel) {
-        CalendarModeActions(
+        CalendarActions(
             onSwipe = viewModel::onSwipe,
-            onDateSelected = viewModel::onDateSelected,
-            onVisibleDateChange = { date -> viewModel.onVisibleDateChange(date) },
-            onEditEntry = { entryId -> draftApi.open(entryId) },
-            onOpenAgenda = { date, agenda -> openedEntry = date to agenda },
+            onSelectedDateChange = viewModel::setSelectedDate,
+            onVisibleDateChange = viewModel::setVisibleDate,
+            onDraftOpen = draftApi::open,
+            navToAgenda = { date, agenda -> openedEntry = date to agenda },
             onEntryLongPress = { date, agenda -> selectedEntry = date to agenda },
             onToggleDone = viewModel::toggleDone,
             onGoalToggle = viewModel::toggleGoal,
@@ -88,11 +73,11 @@ internal fun CalendarScreen(
             onStartTimer = viewModel::startTimer,
             onFinishTimer = viewModel::finishTimer,
             onOpenDay = { date ->
-                viewModel.onDateSelected(date)
+                viewModel.setSelectedDate(date)
                 viewModel.onModeChange(CalendarMode.WEEK)
             },
             onOpenMonth = { yearMonth ->
-                viewModel.onDateSelected(yearMonth.atDay(1))
+                viewModel.setSelectedDate(yearMonth.atDay(1))
                 viewModel.onModeChange(CalendarMode.MONTH)
             },
             onTimelineScroll = viewModel::onTimelineScroll,
@@ -128,7 +113,7 @@ internal fun CalendarScreen(
                             mode = viewModel.mode,
                             currentDate = viewModel.selectedDate,
                             onModeChange = viewModel::onModeChange,
-                            onTitleClick = viewModel::goToday,
+                            onTitleClick = viewModel::setToday,
                             onShare = {
                                 scope.launch {
                                     val bitmap = withContext(Dispatchers.Default) {
@@ -185,8 +170,12 @@ internal fun CalendarScreen(
         }
     }
 
+    val provider = remember(viewModel) {
+        { viewModel.uiState.value?.selectedDate }
+    }
+
     DraftHost(
-        defaultDate = viewModel.selectedDate,
+        selectedDateProvider = provider,
         modifier = Modifier.fillMaxSize(),
     )
 }

@@ -6,10 +6,10 @@
 
 | Что | Куда |
 |-----|------|
-| Текст пользователю, contentDescription | `strings.xml` → `stringResource` |
-| Шаблоны с аргументами (`С %1$s`, списки) | `strings.xml` format → `stringResource(id, …)` |
+| Текст пользователю, contentDescription | `strings_goal_unit.xml` → `stringResource` |
+| Шаблоны с аргументами (`С %1$s`, списки) | `strings_goal_unit.xml` format → `stringResource(id, …)` |
 | Плюралы (1 день / N дней) | `plurals.xml` → `pluralStringResource` |
-| Паттерны даты/времени (`HH:mm`) | `strings.xml` → `DateTimeFormatter.ofPattern` |
+| Паттерны даты/времени (`HH:mm`) | `strings_goal_unit.xml` → `DateTimeFormatter.ofPattern` |
 | Повторяемые отступы/размеры | `dimens.xml` → `dimensionResource` |
 | Цвета бренда (не role M3) | `colors.xml` → тема / `colorResource` |
 | Наборы подписей (дни недели) | `strings` + маппинг в UI, не в `domain` |

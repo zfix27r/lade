@@ -1,6 +1,5 @@
 package app.lade.calendar.internal.data
 
-import app.lade.calendardata.api.CalendarDataApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

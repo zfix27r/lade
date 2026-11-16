@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.lade.entrydetailsscreen.data.EntryListRepository
 import app.lade.entrydetailsscreen.domain.EntryListUiState
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

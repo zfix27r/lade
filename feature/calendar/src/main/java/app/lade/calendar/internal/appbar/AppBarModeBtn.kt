@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lade.calendar.internal.appbar.data.icon
 import app.lade.calendar.internal.appbar.data.labelRes
-import app.lade.calendar.internal.main.CalendarMode
+import app.lade.calendar.api.config.main.CalendarMode
 import app.lade.resources.R
 import kotlinx.coroutines.flow.StateFlow
 

@@ -8,10 +8,16 @@ alwaysApply: true
 ## Где читать
 
 - Архитектура: `docs/architecture.md`
+- Глоссарий + схема БД: `docs/glossary.md`
+- Слои и поток данных: `docs/layers.md`
+- Модель времени: `docs/time-model.md`
+- Нейминг файлов: `docs/naming.md`
+- Бэклог скриптов: `docs/scripts-backlog.md`
+- Как вести себя ИИ: `docs/ai-guide.md`
 - Фича: `app/src/main/java/app/lade/<пакет>/doc/` (шаблоны — `lade-doc-readme`, `lade-doc-tasks`)
 - `human/` — сводка прогресса для человека; **не источник** для ответов/правок
 
-В `docs/` только `architecture.md`.
+В `docs/` только: `architecture.md`, `glossary.md`, `layers.md`, `time-model.md`, `naming.md`, `scripts-backlog.md`, `ai-guide.md`.
 
 ## Контракт пакетов (вместо секции в README)
 

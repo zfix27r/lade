@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.lade.agenda.api.AgendaApi
 import app.lade.agenda.api.agenda.AgendaModel
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.more.ui.internal.MoreUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted

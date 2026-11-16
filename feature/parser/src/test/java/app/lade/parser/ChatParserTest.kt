@@ -1,9 +1,9 @@
 package app.lade.parser
 
+import app.lade.parser.api.ParserContract
+import app.lade.parser.api.ParserEntryModel
+import app.lade.parser.api.ParserModel
 import app.lade.parser.internal.rule.ParserOrchestrator
-import app.lade.entry.EntryKind
-import app.lade.entry.EntryModel
-import app.lade.entry.EntryKindResolver
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.fail
 import org.junit.Test
@@ -14,7 +14,8 @@ import java.time.temporal.TemporalAdjusters
 class ChatParserTest {
 
     private val today: LocalDate = LocalDate.of(2026, 9, 23)
-    private val orchestrator = ParserOrchestrator(FakeEntryKindResolver)
+    private val orchestrator = ParserOrchestrator()
+    private val catalog = TestParserMatchCatalog()
 
     @Test
     fun parsePhrases() = runBlocking {
@@ -27,7 +28,19 @@ class ChatParserTest {
 
         cases.forEach { case ->
             try {
-                val actual = orchestrator.run(case.input, emptyList(), today)
+                val model = ParserModel(
+                    raw = case.input,
+                    entry = ParserEntryModel(
+                        kind = ParserContract.find(),
+                        title = ParserContract.find(),
+                        dateFrom = ParserContract.find(),
+                        dateTo = ParserContract.find(),
+                        timeFrom = ParserContract.find(),
+                        timeTo = ParserContract.find(),
+                        rrule = ParserContract.find(),
+                    ),
+                )
+                val actual = orchestrator.run(model, catalog.activeEntries(), today)
                 assertCase(case, actual, today)
             } catch (e: AssertionError) {
                 failures += "${case.input} → ${e.message}"
@@ -39,23 +52,32 @@ class ChatParserTest {
         }
     }
 
-    private fun assertCase(case: PhraseCase, result: ParseResult, today: LocalDate) {
-        val map = result.fields.associate { it.key to it.value }
+    private fun assertCase(case: PhraseCase, result: ParserModel, today: LocalDate) {
+        val entry = result.entry
 
+        case.kind?.let { expectedKind ->
+            val actualKind = entry?.kind?.uppercase()
+            assertEquals("kind", expectedKind, actualKind)
+        }
+        case.title?.let { expectedTitle ->
+            val actualTitle = entry?.title
+            val normalizedTitle = expectedTitle.replaceFirstChar { it.lowercase() }
+            assertEquals("title", normalizedTitle, actualTitle)
+        }
         case.dateFrom?.let {
-            assertEquals("dateFrom", resolveDate(it, today), (map[FieldKey.DATE_FROM] as? FieldValue.Date)?.value)
+            assertEquals("dateFrom", resolveDate(it, today).toString(), entry?.dateFrom)
         }
         case.dateTo?.let {
-            assertEquals("dateTo", resolveDate(it, today), (map[FieldKey.DATE_TO] as? FieldValue.Date)?.value)
+            assertEquals("dateTo", resolveDate(it, today).toString(), entry?.dateTo)
         }
         case.timeFrom?.let {
-            assertEquals("timeFrom", it, (map[FieldKey.TIME_FROM] as? FieldValue.Time)?.value?.toString())
+            assertEquals("timeFrom", it, entry?.timeFrom)
         }
         case.timeEnd?.let {
-            assertEquals("timeEnd", it, (map[FieldKey.TIME_END] as? FieldValue.Time)?.value?.toString())
+            assertEquals("timeEnd", it, entry?.timeTo)
         }
         case.rrule?.let {
-            assertEquals("rrule", it, (map[FieldKey.RRULE] as? FieldValue.Text)?.value)
+            assertEquals("rrule", it, entry?.rrule)
         }
         case.remaining?.let {
             assertEquals("remaining", it, result.remaining)
@@ -68,7 +90,7 @@ class ChatParserTest {
         }
     }
 
-    private fun resolveDate(value: String, today: LocalDate): LocalDate? =
+    private fun resolveDate(value: String, today: LocalDate): LocalDate =
         when (value) {
             "today" -> today
             "tomorrow" -> today.plusDays(1)
@@ -84,17 +106,4 @@ class ChatParserTest {
             "sunday" -> today.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY))
             else -> LocalDate.parse(value)
         }
-
-    private object FakeEntryKindResolver : EntryKindResolver {
-        override fun resolve(input: EntryModel): EntryKind {
-            val dateFrom = input.dateFrom
-            val dateTo = input.dateTo
-            if (dateFrom != null && dateTo != null && dateTo.isAfter(dateFrom))
-                return EntryKind.SCHEDULE
-            if (!input.rrule.isNullOrBlank() && input.hasGoals) return EntryKind.HABIT
-            if (!input.rrule.isNullOrBlank()) return EntryKind.TASK
-            if (input.timeFrom != null && input.timeEnd != null) return EntryKind.EVENT
-            return EntryKind.TASK
-        }
-    }
 }

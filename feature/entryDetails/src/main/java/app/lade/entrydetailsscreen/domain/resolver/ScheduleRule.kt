@@ -1,6 +1,6 @@
 package app.lade.entrydetailsscreen.domain.resolver
 
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 
 
 /** Диапазон дат (dateFrom != dateTo) → SCHEDULE. */

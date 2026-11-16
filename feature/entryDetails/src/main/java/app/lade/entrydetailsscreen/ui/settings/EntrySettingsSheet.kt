@@ -15,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import app.lade.entrydetailsscreen.R
 import app.lade.entrydetailsscreen.domain.model.EntryEditUiState
 import app.lade.entrydetailsscreen.domain.model.GoalDraft
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.schedule.ui.AlarmModeOption
 import app.lade.recurrence.api.RecurrenceDraft
 import app.lade.recurrence.api.RecurrencePreset

@@ -1,28 +1,28 @@
 package app.lade.agenda.data.goal
 
 import app.lade.agenda.api.goal.GoalModel
-import app.lade.agendastore.goal.GoalEntity
+import app.lade.agendastore.entities.GoalEntity
 
 fun GoalEntity.toApi(): GoalModel = GoalModel(
     id = id,
     entryId = entryId,
-    templateId = templateId,
     title = title,
-    unit = unit,
     amount = amount,
+    unit = unit,
     repeat = repeat,
     weight = weight,
-    archivedAtEpochMs = archivedAtEpochMs,
+    updatedAt = updatedAt,
+    createdAt = createdAt,
 )
 
 fun GoalModel.toEntity(entryId: Long): GoalEntity = GoalEntity(
     id = id,
     entryId = entryId,
-    templateId = templateId,
     title = title,
-    unit = unit,
     amount = amount,
+    unit = unit,
     repeat = repeat,
     weight = weight,
-    archivedAtEpochMs = archivedAtEpochMs,
+    updatedAt = updatedAt,
+    createdAt = createdAt,
 )

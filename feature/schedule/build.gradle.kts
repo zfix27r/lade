@@ -24,9 +24,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
     implementation(project(":feature:recurrence"))
-    implementation(project(":feature:daypart"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.material3)

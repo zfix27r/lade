@@ -2,10 +2,10 @@ package app.lade.entrydetailsscreen.domain
 
 import app.lade.agenda.api.entry.EntryError
 import app.lade.agenda.api.entry.EntryModel
-import app.lade.goal.GoalUnit
+import app.lade.domain.models.GoalUnit
 import app.lade.agenda.api.overlap.OverlapModel
 import app.lade.daypart.domain.DayPartClock
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.schedule.data.TemporalOptions
 
 data class EntryEditUiState(

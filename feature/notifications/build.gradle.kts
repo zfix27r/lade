@@ -19,7 +19,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:resources"))
     implementation(project(":db:agenda"))
 
     implementation(libs.hilt.android)

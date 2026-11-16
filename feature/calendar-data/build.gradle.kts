@@ -20,9 +20,7 @@ android {
 
 dependencies {
     implementation(project(":core:database"))
-    implementation(project(":core:resources"))
-    implementation(project(":core:entry"))
-    implementation(project(":core:goal"))
+    implementation(project(":core:domain"))
 
     implementation(project(":db:agenda-store"))
 

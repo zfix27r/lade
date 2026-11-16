@@ -1,5 +1,6 @@
 package app.lade.agenda.di
 
+/*
 import app.lade.agenda.api.AgendaApi
 import app.lade.agenda.data.AgendaApiImpl
 import dagger.Binds
@@ -14,4 +15,4 @@ abstract class AgendaApiModule {
 	@Binds
 	@Singleton
 	abstract fun bindAgendaApi(impl: AgendaApiImpl): AgendaApi
-}
+}*/

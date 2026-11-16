@@ -1,7 +1,7 @@
 package app.lade.calendardata.internal.mapper
 
-import app.lade.agendastore.goal.GoalEntity
-import app.lade.agendastore.log.LogEntity
+import app.lade.agendastore.entities.GoalEntity
+import app.lade.agendastore.entities.LogEntity
 
 internal fun GoalEntity.isDone(log: LogEntity?): Boolean {
     val targetAmount = amount
@@ -18,3 +18,24 @@ internal fun GoalEntity.isDone(log: LogEntity?): Boolean {
     }
     return amountReached && repeatReached
 }
+
+internal fun GoalEntity.toLogEntity(
+    entryId: Long,
+    epochDay: Long,
+    actualAmount: Int,
+    actualRepeat: Int,
+    now: Long,
+): LogEntity = LogEntity(
+    entryId = entryId,
+    epochDay = epochDay,
+    goalId = id,
+    title = title,
+    unit = unit,
+    plannedAmount = amount,
+    plannedRepeat = repeat,
+    plannedWeight = weight,
+    actualAmount = actualAmount,
+    actualRepeat = actualRepeat,
+    actualWeight = weight,
+    createdAtEpochMs = now,
+)

@@ -6,4 +6,5 @@ data class ParserModel(
     val goals: List<ParserGoalModel>? = null,
     val reminders: List<ParserReminderModel>? = null,
     val alarms: List<ParserAlarmModel>? = null,
+    val remaining: String? = ParserContract.skip(),
 )

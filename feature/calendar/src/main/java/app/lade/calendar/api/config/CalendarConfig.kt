@@ -1,6 +1,7 @@
 package app.lade.calendar.api.config
 
 data class CalendarConfig(
+    val main: CalendarMainConfig = DefaultCalendarMainConfig,
     val list: ListConfig = DefaultListConfig,
     val strip: StripConfig = DefaultStripConfig,
     val week: WeekConfig = DefaultWeekConfig,

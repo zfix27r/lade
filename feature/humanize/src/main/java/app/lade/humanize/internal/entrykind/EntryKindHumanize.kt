@@ -1,7 +1,7 @@
 package app.lade.humanize.internal.entrykind
 
 import android.content.Context
-import app.lade.entry.EntryKind
+import app.lade.domain.models.EntryKind
 import app.lade.entry.ui.label
 import app.lade.humanize.api.Humanized
 
