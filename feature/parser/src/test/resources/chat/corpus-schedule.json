@@ -1,0 +1,305 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "systemKey": "schedule_work",
+      "title": "Работа",
+      "needles": [
+        {
+          "text": "*работ*",
+          "intent": "timed"
+        },
+        {
+          "text": "*рабоч*",
+          "intent": "timed"
+        },
+        {
+          "text": "work",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_school",
+      "title": "Учёба",
+      "needles": [
+        {
+          "text": "*учеб*",
+          "intent": "timed"
+        },
+        {
+          "text": "*учёб*",
+          "intent": "timed"
+        },
+        {
+          "text": "*занят*",
+          "intent": "timed"
+        },
+        {
+          "text": "*урок*",
+          "intent": "timed"
+        },
+        {
+          "text": "*лекци*",
+          "intent": "timed"
+        },
+        {
+          "text": "school",
+          "intent": "timed"
+        },
+        {
+          "text": "class",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_exam",
+      "title": "Экзамен",
+      "needles": [
+        {
+          "text": "*экзамен*",
+          "intent": "timed"
+        },
+        {
+          "text": "exam",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_sport",
+      "title": "Спорт (тренировка)",
+      "needles": [
+        {
+          "text": "*тренировк*",
+          "intent": "timed"
+        },
+        {
+          "text": "*секци*",
+          "intent": "timed"
+        },
+        {
+          "text": "*спорт*",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_doctor",
+      "title": "Врач",
+      "needles": [
+        {
+          "text": "*врач*",
+          "intent": "timed"
+        },
+        {
+          "text": "*доктор*",
+          "intent": "timed"
+        },
+        {
+          "text": "*больниц*",
+          "intent": "timed"
+        },
+        {
+          "text": "doctor",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_flight",
+      "title": "Рейс",
+      "needles": [
+        {
+          "text": "*самолёт*",
+          "intent": "timed"
+        },
+        {
+          "text": "*авиа*",
+          "intent": "timed"
+        },
+        {
+          "text": "*рейс*",
+          "intent": "timed"
+        },
+        {
+          "text": "flight",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_train",
+      "title": "Поезд",
+      "needles": [
+        {
+          "text": "*поезд*",
+          "intent": "timed"
+        },
+        {
+          "text": "*железнодорож*",
+          "intent": "timed"
+        },
+        {
+          "text": "train",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_bus",
+      "title": "Автобус",
+      "needles": [
+        {
+          "text": "*автобус*",
+          "intent": "timed"
+        },
+        {
+          "text": "bus",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_meeting",
+      "title": "Собрание",
+      "needles": [
+        {
+          "text": "*собрани*",
+          "intent": "timed"
+        },
+        {
+          "text": "*планерк*",
+          "intent": "timed"
+        },
+        {
+          "text": "meeting",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_deadline",
+      "title": "Дедлайн",
+      "needles": [
+        {
+          "text": "*дедлайн*",
+          "intent": "timed"
+        },
+        {
+          "text": "*срок*",
+          "intent": "timed"
+        },
+        {
+          "text": "deadline",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_appointment",
+      "title": "Запись",
+      "needles": [
+        {
+          "text": "*запис*",
+          "intent": "timed"
+        },
+        {
+          "text": "appointment",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_holiday",
+      "title": "Праздник",
+      "needles": [
+        {
+          "text": "*праздн*",
+          "intent": "timed"
+        },
+        {
+          "text": "*выходн*",
+          "intent": "timed"
+        },
+        {
+          "text": "holiday",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_birthday",
+      "title": "День рождения",
+      "needles": [
+        {
+          "text": "*др*",
+          "intent": "timed"
+        },
+        {
+          "text": "*день рождени*",
+          "intent": "timed"
+        },
+        {
+          "text": "birthday",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_alarm",
+      "title": "Будильник",
+      "needles": [
+        {
+          "text": "*будильн*",
+          "intent": "timed"
+        },
+        {
+          "text": "*разбуд*",
+          "intent": "timed"
+        },
+        {
+          "text": "alarm",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_reminder",
+      "title": "Напоминание",
+      "needles": [
+        {
+          "text": "*напомин*",
+          "intent": "timed"
+        },
+        {
+          "text": "reminder",
+          "intent": "timed"
+        }
+      ]
+    },
+    {
+      "systemKey": "schedule_medicine",
+      "title": "Лекарство",
+      "needles": [
+        {
+          "text": "*лекарств*",
+          "intent": "timed"
+        },
+        {
+          "text": "*таблетк*",
+          "intent": "timed"
+        },
+        {
+          "text": "*прием*",
+          "intent": "timed"
+        },
+        {
+          "text": "medicine",
+          "intent": "timed"
+        }
+      ]
+    }
+  ]
+}

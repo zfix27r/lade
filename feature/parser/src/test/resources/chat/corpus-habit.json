@@ -1,0 +1,261 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "systemKey": "habit_run",
+      "title": "Бег",
+      "needles": [
+        {
+          "text": "*беж*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*бег*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "run",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_walk",
+      "title": "Ходьба",
+      "needles": [
+        {
+          "text": "*ход*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*гуля*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "walk",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_gym",
+      "title": "Зал",
+      "needles": [
+        {
+          "text": "*зал*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*тренир*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "gym",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_bike",
+      "title": "Велосипед",
+      "needles": [
+        {
+          "text": "*велосипед*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*вел*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "bike",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_swim",
+      "title": "Плавание",
+      "needles": [
+        {
+          "text": "*плав*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*бассейн*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "swim",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_read",
+      "title": "Чтение",
+      "needles": [
+        {
+          "text": "*чит*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*книг*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "read",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_meditate",
+      "title": "Медитация",
+      "needles": [
+        {
+          "text": "*медит*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "meditate",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_water",
+      "title": "Вода",
+      "needles": [
+        {
+          "text": "*вод*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*попил*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_pills",
+      "title": "Таблетки",
+      "needles": [
+        {
+          "text": "*таблет*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*пилюл*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*лекарств*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_stretch",
+      "title": "Растяжка",
+      "needles": [
+        {
+          "text": "*растяж*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "stretch",
+          "intent": "name_or_create"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_brush",
+      "title": "Чистка зубов",
+      "needles": [
+        {
+          "text": "*чисти зуб*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*зуб*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_skincare",
+      "title": "Уход за лицом",
+      "needles": [
+        {
+          "text": "*уход*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*лиц*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_clean",
+      "title": "Уборка",
+      "needles": [
+        {
+          "text": "*убира*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*уборк*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*пылесос*",
+          "intent": "mark_done"
+        },
+        {
+          "text": "*мо*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_coffee",
+      "title": "Кофе",
+      "needles": [
+        {
+          "text": "*коф*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_noalco",
+      "title": "Нет алкоголю",
+      "needles": [
+        {
+          "text": "алкоголь",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "*алко*",
+          "intent": "mark_done"
+        }
+      ]
+    },
+    {
+      "systemKey": "habit_yoga",
+      "title": "Йога",
+      "needles": [
+        {
+          "text": "*йог*",
+          "intent": "name_or_create"
+        },
+        {
+          "text": "yoga",
+          "intent": "name_or_create"
+        }
+      ]
+    }
+  ]
+}

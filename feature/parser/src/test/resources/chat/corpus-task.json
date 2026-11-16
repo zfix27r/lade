@@ -1,0 +1,557 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "systemKey": "task_buy",
+      "title": "Купить",
+      "needles": [
+        {
+          "text": "*куп*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*купит*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "buy",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_call",
+      "title": "Позвонить",
+      "needles": [
+        {
+          "text": "*звон*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*позвон*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*call*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_write",
+      "title": "Написать",
+      "needles": [
+        {
+          "text": "*напис*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*пис*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "write to",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_repair",
+      "title": "Починить",
+      "needles": [
+        {
+          "text": "*чинит*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*почин*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*ремонт*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_check",
+      "title": "Проверить",
+      "needles": [
+        {
+          "text": "*провер*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*чека*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "check",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_make",
+      "title": "Сделать",
+      "needles": [
+        {
+          "text": "*делай*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*сдела*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*дело*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_ask",
+      "title": "Спросить",
+      "needles": [
+        {
+          "text": "*спрос*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*узна*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "ask",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_finish",
+      "title": "Закончить",
+      "needles": [
+        {
+          "text": "*законч*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*заверш*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "finish",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_find",
+      "title": "Найти",
+      "needles": [
+        {
+          "text": "*найд*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*ищи*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*поиск*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "find",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_learn",
+      "title": "Учить/Изучать",
+      "needles": [
+        {
+          "text": "*учить*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*изуча*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*выучи*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_pay",
+      "title": "Оплатить",
+      "needles": [
+        {
+          "text": "*плат*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*оплат*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "pay",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_prepare",
+      "title": "Приготовить",
+      "needles": [
+        {
+          "text": "*готов*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*приготов*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*вари*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*жар*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_take",
+      "title": "Взять",
+      "needles": [
+        {
+          "text": "*возьм*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*бери*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*взя*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*захват*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_bring",
+      "title": "Принести",
+      "needles": [
+        {
+          "text": "*принес*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*нести*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "bring",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_send",
+      "title": "Отправить",
+      "needles": [
+        {
+          "text": "*отправ*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*посыл*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "send",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_book",
+      "title": "Забронировать",
+      "needles": [
+        {
+          "text": "*брон*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*резерв*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "book",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_download",
+      "title": "Скачать",
+      "needles": [
+        {
+          "text": "*скач*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*загруз*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "download",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_organize",
+      "title": "Организовать",
+      "needles": [
+        {
+          "text": "*организ*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "organize",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_sign",
+      "title": "Подписать",
+      "needles": [
+        {
+          "text": "*подпис*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "sign",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_visit",
+      "title": "Посетить",
+      "needles": [
+        {
+          "text": "*посет*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*сход*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "visit",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_return",
+      "title": "Вернуть",
+      "needles": [
+        {
+          "text": "*верн*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*возвращ*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "return",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_clean_up",
+      "title": "Убрать",
+      "needles": [
+        {
+          "text": "*убери*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*убер*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "clean up",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_watch",
+      "title": "Посмотреть",
+      "needles": [
+        {
+          "text": "*смотр*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*посмотр*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "watch",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_meet",
+      "title": "Встретить (кого-то)",
+      "needles": [
+        {
+          "text": "встретить",
+          "intent": "create_kind"
+        },
+        {
+          "text": "встречу",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_plan",
+      "title": "Запланировать",
+      "needles": [
+        {
+          "text": "*план*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "plan",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_throw_away",
+      "title": "Выбросить",
+      "needles": [
+        {
+          "text": "*выброс*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*выкид*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_fix",
+      "title": "Исправить",
+      "needles": [
+        {
+          "text": "*исправ*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*фикс*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "fix",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_help",
+      "title": "Помочь",
+      "needles": [
+        {
+          "text": "*помог*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*помоч*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "help",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_change",
+      "title": "Поменять",
+      "needles": [
+        {
+          "text": "*меня*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*замен*",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_stop",
+      "title": "Прекратить",
+      "needles": [
+        {
+          "text": "*прекрат*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*переста*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "stop",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_continue_",
+      "title": "Продолжить",
+      "needles": [
+        {
+          "text": "*продолж*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "continue",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "task_warn",
+      "title": "Предупредить",
+      "needles": [
+        {
+          "text": "*предупред*",
+          "intent": "create_kind"
+        }
+      ]
+    }
+  ]
+}

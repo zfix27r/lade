@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "systemKey": "event_meet",
+      "title": "Встреча",
+      "needles": [
+        {
+          "text": "*встреч*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*митинг*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "meeting",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "event_appointment",
+      "title": "Запись (прием)",
+      "needles": [
+        {
+          "text": "*запис*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*прием*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "appointment",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "event_birthday",
+      "title": "День рождения",
+      "needles": [
+        {
+          "text": "*др*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*день рождени*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "birthday",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "event_reminder",
+      "title": "Напоминание",
+      "needles": [
+        {
+          "text": "*напомн*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*напомин*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "reminder",
+          "intent": "create_kind"
+        }
+      ]
+    },
+    {
+      "systemKey": "event_trip",
+      "title": "Поездка",
+      "needles": [
+        {
+          "text": "*поездк*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "*езд*",
+          "intent": "create_kind"
+        },
+        {
+          "text": "trip",
+          "intent": "create_kind"
+        }
+      ]
+    }
+  ]
+}
