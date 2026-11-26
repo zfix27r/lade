@@ -12,7 +12,7 @@ import app.lade.agenda.api.overlap.OverlapModel
 import app.lade.agenda.api.overlap.OverlapResult
 import app.lade.entrydetailsscreen.domain.EntryEditRepository
 import app.lade.entrydetailsscreen.domain.model.EntryEditData
-import app.lade.notifications.Rescheduler
+import app.lade.notification.Rescheduler
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton

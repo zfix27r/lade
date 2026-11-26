@@ -12,11 +12,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.lade.calendar.internal.card.expandable.CardExpandableGoalDots
 import app.lade.calendar.internal.card.timer.CalendarCardAgendaTimerIndicator
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
 
 @Composable
 internal fun CalendarCardAgendaIndicator(
-    agenda: CalendarDataAgendaModel,
+    agenda: CalendarAgendaModel,
     onToggleExpand: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

@@ -86,7 +86,7 @@ class EntryEditViewModel @Inject constructor(
 		onTemporalChange(_state.value.temporal.copy(timeEnd = time))
 
 	fun onRecurrenceChange(draft: RecurrenceDraft) =
-		onTemporalChange(_state.value.temporal.copy(recurrence = draft))
+		onTemporalChange(_state.value.temporal.copy(rrule = draft))
 
 	fun onAlarmChange(mode: AlarmModeOption) =
 		onTemporalChange(_state.value.temporal.copy(alarmMode = mode))

@@ -25,12 +25,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import app.lade.calendardata.api.models.CalendarDataGoalModel
+import app.lade.agendastore.api.calendar.CalendarGoalModel
 import kotlin.math.roundToInt
 
 @Composable
 internal fun CardExpandableGoalMeasurableRow(
-    goal: CalendarDataGoalModel,
+    goal: CalendarGoalModel,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {

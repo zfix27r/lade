@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import app.lade.agenda.api.entry.EntryModel
@@ -42,4 +43,4 @@ internal fun EntryModel.toHeaderState(
         timeText = timeText,
         rruleText = rruleText,
     )
-}
+}*/

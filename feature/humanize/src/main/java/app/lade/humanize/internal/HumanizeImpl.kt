@@ -24,9 +24,8 @@ import javax.inject.Singleton
 @Singleton
 internal class HumanizeImpl @Inject constructor(
     @ApplicationContext context: Context,
+    private val rruleHumanize: RruleHumanize,
 ) : Humanize {
-
-    private val rruleHumanize = RruleHumanize(context)
     private val dateHumanize = DateHumanize(context)
     private val dateRangeHumanize = DateRangeHumanize(context, dateHumanize)
     private val timeHumanize = TimeHumanize()
@@ -41,9 +40,11 @@ internal class HumanizeImpl @Inject constructor(
     override fun date(date: LocalDate): Humanized = dateHumanize.format(date)
     override fun dateRange(from: LocalDate, to: LocalDate): Humanized =
         dateRangeHumanize.format(from, to)
+
     override fun time(time: LocalTime): Humanized = timeHumanize.format(time)
     override fun timeRange(from: LocalTime, to: LocalTime): Humanized =
         timeRangeHumanize.format(from, to)
+
     override fun duration(minutes: Int): Humanized = durationHumanize.format(minutes)
     override fun goal(
         title: String,

@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +50,7 @@ fun AgendaDetailScreen(
         viewModel.load(entryId, date)
     }
 
-    val agenda by viewModel.agenda.collectAsStateWithLifecycle()
+    //val agenda by viewModel.agenda.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val goalCards by viewModel.goalCards.collectAsStateWithLifecycle()
     val periodStats by viewModel.periodStats.collectAsStateWithLifecycle()
@@ -77,10 +78,12 @@ fun AgendaDetailScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                 }
-                Text(
+*/
+/*                Text(
                     text = agenda?.entry?.title ?: "Загрузка…",
                     style = MaterialTheme.typography.headlineSmall,
-                )
+                )*//*
+
             }
             Row {
                 IconButton(onClick = onEdit) {
@@ -148,4 +151,4 @@ fun AgendaDetailScreen(
             )
         }
     }
-}
+}*/

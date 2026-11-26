@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -70,4 +71,4 @@ private fun StatItem(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-}
+}*/

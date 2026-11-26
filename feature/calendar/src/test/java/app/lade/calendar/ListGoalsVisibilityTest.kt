@@ -1,14 +1,14 @@
 package app.lade.calendar
 
 import app.lade.calendar.internal.list.ListGoalsVisibility
-import app.lade.calendardata.api.models.CalendarDataGoalModel
+import app.lade.agendastore.api.calendar.CalendarGoalModel
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertTrue
 import org.junit.Test
 
 class ListGoalsVisibilityTest {
 
-    private fun goal(id: Long): CalendarDataGoalModel = CalendarDataGoalModel(
+    private fun goal(id: Long): CalendarGoalModel = CalendarGoalModel(
         id = id,
         title = "g$id",
         description = "",
@@ -17,7 +17,7 @@ class ListGoalsVisibilityTest {
         plannedAmount = null,
     )
 
-    private fun goals(count: Int): List<CalendarDataGoalModel> =
+    private fun goals(count: Int): List<CalendarGoalModel> =
         (1..count).map { goal(it.toLong()) }
 
     @Test

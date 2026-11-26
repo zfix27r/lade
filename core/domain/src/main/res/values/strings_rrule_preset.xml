@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="rrule_preset_daily">Каждый день</string>
+	<string name="rrule_preset_weekdays">Будни</string>
+	<string name="rrule_preset_weekly">Еженедельно</string>
+	<string name="rrule_preset_every_n_days">Каждые N дней</string>
+	<string name="rrule_preset_monthly">Ежемесячно</string>
+	<string name="rrule_preset_yearly">Ежегодно</string>
+	<string name="rrule_preset_none">Не повторять</string>
+</resources>

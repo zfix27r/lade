@@ -1,9 +1,9 @@
 package app.lade.humanize.internal.goal
 
 import android.content.Context
+import app.lade.domain.labels.labelRes
+import app.lade.domain.labels.shortLabelRes
 import app.lade.domain.models.GoalUnit
-import app.lade.domain.labelRes
-import app.lade.domain.shortLabelRes
 import app.lade.humanize.api.Humanized
 import kotlin.math.abs
 

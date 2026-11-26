@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -122,4 +123,4 @@ private fun GoalMarkRow(
             steps = (state.targetTotal - 1).coerceAtLeast(0),
         )
     }
-}
+}*/

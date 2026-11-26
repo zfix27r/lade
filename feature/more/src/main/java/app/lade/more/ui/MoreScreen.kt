@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -26,7 +25,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.lade.resources.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MoreScreen(
 	onOpenProfile: () -> Unit,
@@ -40,7 +38,7 @@ fun MoreScreen(
 	onBackup: () -> Unit,
 	viewModel: MoreViewModel = hiltViewModel(),
 ) {
-	val state by viewModel.state.collectAsStateWithLifecycle()
+	//val state by viewModel.state.collectAsStateWithLifecycle()
 
 	Scaffold(
 		topBar = {
@@ -59,7 +57,7 @@ fun MoreScreen(
 				text = stringResource(R.string.today_section_title),
 				style = MaterialTheme.typography.titleLarge,
 			)
-			if (state.openCount == 0) {
+/*			if (state.openCount == 0) {
 				Text(
 					text = stringResource(R.string.today_entries_empty),
 					style = MaterialTheme.typography.bodyMedium,
@@ -88,7 +86,7 @@ fun MoreScreen(
 						color = MaterialTheme.colorScheme.onSurfaceVariant,
 					)
 				}
-			}
+			}*/
 			Button(
 				onClick = onOpenCalendar,
 				modifier = Modifier.fillMaxWidth(),
@@ -142,15 +140,6 @@ fun MoreScreen(
 				modifier = Modifier
 					.fillMaxWidth()
 					.clickable(onClick = onCalendars),
-			)
-			ListItem(
-				headlineContent = { Text(stringResource(R.string.reminders_daypart_title)) },
-				supportingContent = {
-					Text(stringResource(R.string.reminders_daypart_subtitle))
-				},
-				modifier = Modifier
-					.fillMaxWidth()
-					.clickable(onClick = onDayPartSettings),
 			)
 			ListItem(
 				headlineContent = { Text(stringResource(R.string.backup_title)) },

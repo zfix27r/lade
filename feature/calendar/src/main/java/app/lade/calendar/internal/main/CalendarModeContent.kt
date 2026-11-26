@@ -14,7 +14,6 @@ import app.lade.calendar.internal.list.ListLayout
 import app.lade.calendar.internal.timeline.TimelineLayout
 import app.lade.calendar.internal.week.WeekLayout
 import app.lade.calendar.internal.year.YearGrid
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
@@ -24,7 +23,7 @@ internal fun CalendarModeContent(
     visibleDate: StateFlow<LocalDate>,
     selectedDate: StateFlow<LocalDate>,
     weeks: StateFlow<List<CalendarDatesWeekModel>>,
-    days: StateFlow<List<CalendarDataAgendaModel>>,
+    days: StateFlow<List<CalendarAgendaModel>>,
     marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
     actions: CalendarActions,
     modifier: Modifier = Modifier,

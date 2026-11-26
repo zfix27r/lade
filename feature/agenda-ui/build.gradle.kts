@@ -24,8 +24,9 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:domain"))
+    implementation(project(":core:agenda-store"))
     implementation(project(":core:ui"))
-    implementation(project(":db:agenda"))
     implementation(project(":feature:humanize"))
 
     implementation(libs.androidx.core.ktx)

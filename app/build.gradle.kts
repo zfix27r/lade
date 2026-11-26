@@ -64,8 +64,7 @@ dependencies {
 	implementation(project(":core:database"))
     implementation(project(":core:ui"))
 
-	implementation(project(":db:agenda"))
-	implementation(project(":db:agenda-store"))
+    implementation(project(":core:agenda-store"))
     implementation(project(":feature:draft"))
 
     implementation(project(":feature:analytics"))
@@ -75,9 +74,8 @@ dependencies {
 	implementation(project(":feature:feed"))
 	implementation(project(":feature:habits"))
 	implementation(project(":feature:more"))
-	implementation(project(":feature:notifications"))
-	implementation(project(":feature:settings"))
-	implementation(project(":feature:synccalendar"))
+	implementation(project(":feature:notification"))
+    implementation(project(":feature:synccalendar"))
 	implementation(project(":feature:syncdevices"))
 	implementation(project(":feature:recurrence"))
 

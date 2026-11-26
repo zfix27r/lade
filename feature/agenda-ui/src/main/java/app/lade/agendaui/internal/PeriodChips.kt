@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -32,4 +33,4 @@ private fun AgendaStatsPeriod.label(): String = when (this) {
     AgendaStatsPeriod.WEEK -> "Неделя"
     AgendaStatsPeriod.MONTH -> "Месяц"
     AgendaStatsPeriod.ALL -> "Всё"
-}
+}*/

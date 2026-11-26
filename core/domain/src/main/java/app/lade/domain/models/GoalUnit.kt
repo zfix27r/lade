@@ -16,10 +16,4 @@ enum class GoalUnit(val storage: String) {
     APPROACH("approach"),
     CAL("cal"),
     UNKNOWN("unknown"),
-    ;
-
-    companion object {
-        fun fromStorage(value: String?): GoalUnit =
-            entries.find { it.storage == value } ?: UNKNOWN
-    }
 }

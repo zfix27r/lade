@@ -25,9 +25,8 @@ android {
 
 dependencies {
     implementation(project(":core:ui"))
-    implementation(project(":db:agenda"))
     implementation(project(":feature:draft"))
-    implementation(project(":feature:notifications"))
+    implementation(project(":feature:notification"))
     implementation(project(":feature:recurrence"))
     implementation(project(":feature:schedule"))
 

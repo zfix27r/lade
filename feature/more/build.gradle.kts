@@ -24,7 +24,9 @@ android {
 }
 
 dependencies {
-    implementation(project(":db:agenda"))
+    implementation(project(":core:resources"))
+    implementation(project(":core:domain"))
+    implementation(project(":core:agenda-store"))
     implementation(project(":feature:backup"))
 
     implementation(platform(libs.androidx.compose.bom))

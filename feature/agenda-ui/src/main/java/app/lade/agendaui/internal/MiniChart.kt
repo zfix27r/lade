@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.Canvas
@@ -57,4 +58,4 @@ internal fun MiniChart(
             )
         }
     }
-}
+}*/

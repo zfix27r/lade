@@ -60,8 +60,8 @@ private fun buildSummaryParts(state: EntryEditUiState): List<String> {
         }
     }
 
-    if (t.recurrence.preset != RecurrencePreset.None) {
-        parts += t.recurrence.preset.label()
+    if (t.rrule.preset != RecurrencePreset.None) {
+        parts += t.rrule.preset.label()
     }
 
     if (t.alarmMode != AlarmModeOption.None) {

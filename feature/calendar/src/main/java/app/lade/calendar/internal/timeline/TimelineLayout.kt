@@ -18,14 +18,13 @@ import androidx.compose.ui.Modifier
 import app.lade.calendar.api.config.CalendarConfig
 import app.lade.calendar.api.config.DefaultCalendarConfig
 import app.lade.calendar.internal.main.CalendarActions
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
 @Composable
 internal fun TimelineLayout(
     currentDate: StateFlow<LocalDate>,
-    days: StateFlow<List<CalendarDataAgendaModel>>,
+    days: StateFlow<List<CalendarAgendaModel>>,
     marks: StateFlow<Map<LocalDate, CalendarDataMinModel>>,
     actions: CalendarActions,
     modifier: Modifier = Modifier,

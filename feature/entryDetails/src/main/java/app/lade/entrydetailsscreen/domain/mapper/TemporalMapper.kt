@@ -13,7 +13,7 @@ object TemporalMapper {
         dateTo = entry.dateTo,
         time = entry.startTime,
         timeEnd = entry.endTime,
-        recurrence = RecurrenceDraft.fromRrule(entry.rrule),
+        rrule = RecurrenceDraft.fromRrule(entry.rrule),
         alarmMode = AlarmModeOption.fromStorage(entry.alarmMode),
         reminderMinutesBefore = entry.reminderMinutesBefore,
     )
@@ -29,7 +29,7 @@ object TemporalMapper {
             dateTo = t.dateTo,
             startTime = t.time,
             endTime = t.timeEnd,
-            rrule = t.recurrence.toRrule().ifBlank { null },
+            rrule = t.rrule.toRrule().ifBlank { null },
             alarmMode = t.alarmMode.storage,
             reminderMinutesBefore = t.reminderMinutesBefore,
             createdAtEpochMs = state.createdAtEpochMs,

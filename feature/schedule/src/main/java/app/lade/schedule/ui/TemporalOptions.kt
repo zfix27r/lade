@@ -9,9 +9,9 @@ enum class AlarmModeOption(
 	val storage: String,
 	@StringRes val labelRes: Int,
 ) {
-	None("none", R.string.alarm_mode_none),
-	Notification("notification", R.string.alarm_mode_notification),
-	Alarm("alarm", R.string.alarm_mode_alarm),
+	None("none", R.string.notifications_none_title),
+	Notification("notification", R.string.notifications_soft_title),
+	Alarm("alarm", R.string.notifications_alarm_title),
 	;
 
 	companion object {

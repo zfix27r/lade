@@ -1,7 +1,7 @@
 package app.lade.calendar.internal.main
 
 import app.lade.calendar.api.config.main.CalendarMode
-import app.lade.calendardata.api.models.CalendarDayModel
+import app.lade.agendastore.api.calendar.CalendarModel
 import java.time.LocalDate
 
 data class CalendarUiState(
@@ -9,5 +9,5 @@ data class CalendarUiState(
     val selectedDate: LocalDate,
     val visibleDate: LocalDate,
     val range: ClosedRange<LocalDate>,
-    val days: List<CalendarDayModel>,
+    val days: List<CalendarModel>,
 )

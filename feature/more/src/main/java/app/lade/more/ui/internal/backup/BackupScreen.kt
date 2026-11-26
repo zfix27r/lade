@@ -1,3 +1,4 @@
+/*
 package app.lade.more.ui.internal.backup
 
 import android.content.Context
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -22,7 +22,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,6 +33,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.lade.backup.api.BackupProgress
+import app.lade.more.ui.MoreViewModel
+import app.lade.more.ui.internal.BackupUiProgress
 import app.lade.resources.R
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -41,19 +43,14 @@ import java.time.format.DateTimeFormatter
 private const val BACKUP_FILE_NAME_FORMAT = "lade-backup-%s.zip"
 private const val BACKUP_TIMESTAMP_PATTERN = "yyyy-MM-dd-HHmm"
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BackupScreen(
     onBack: () -> Unit,
-    viewModel: BackupViewModel = hiltViewModel(),
+    viewModel: MoreViewModel = hiltViewModel(),
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val state by viewModel.backupState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
-
-    val restartTitle = stringResource(R.string.backup_restart_title)
-    val restartMessage = stringResource(R.string.backup_restart_message)
-    val restartConfirm = stringResource(R.string.backup_restart_confirm)
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/zip"),
@@ -74,24 +71,6 @@ fun BackupScreen(
             snackbar.showSnackbar(it)
             viewModel.consumeMessage()
         }
-    }
-
-    if (state.showRestartDialog) {
-        AlertDialog(
-            onDismissRequest = { },
-            title = { Text(restartTitle) },
-            text = { Text(restartMessage) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.consumeRestartDialog()
-                        restartApp(context)
-                    },
-                ) {
-                    Text(restartConfirm)
-                }
-            },
-        )
     }
 
     Scaffold(
@@ -144,12 +123,11 @@ fun BackupScreen(
     }
 }
 
-@Composable
-private fun BackupUiProgress.label(): String = when (this) {
-    BackupUiProgress.Idle -> ""
-    BackupUiProgress.Preparing -> stringResource(R.string.backup_progress_preparing)
-    BackupUiProgress.Copying -> stringResource(R.string.backup_progress_copying)
-    BackupUiProgress.Finalizing -> stringResource(R.string.backup_progress_finalizing)
+private fun BackupProgress.label(): String = when (this) {
+    BackupProgress.Idle -> ""
+    BackupProgress.Preparing -> stringResource(R.string.backup_progress_preparing)
+    BackupProgress.Copying -> stringResource(R.string.backup_progress_copying)
+    BackupProgress.Finalizing -> stringResource(R.string.backup_progress_finalizing)
 }
 
 private fun restartApp(context: Context) {
@@ -163,3 +141,4 @@ private fun restartApp(context: Context) {
     }
     Process.killProcess(Process.myPid())
 }
+*/

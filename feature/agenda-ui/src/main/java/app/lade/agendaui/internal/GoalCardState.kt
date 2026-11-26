@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import app.lade.agenda.api.agenda.AgendaModel
@@ -71,4 +72,4 @@ private fun GoalModel.toCardState(
         progress = progress,
         isDone = isDone,
     )
-}
+}*/

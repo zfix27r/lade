@@ -40,7 +40,7 @@
 |------|-----|
 | `calendardata/api/timer/FinishUseCase.kt` | `CalendarDataTimerFinishUseCase.kt` |
 | `calendardata/api/goal/SetAmountUseCase.kt` | `CalendarDataGoalSetAmountUseCase.kt` |
-| `calendardata/api/day/ObserveUseCase.kt` | `CalendarDataDayObserveUseCase.kt` |
+| `calendardata/api/day/ObserveUseCase.kt` | `CalendarObserveUseCase.kt` |
 | `calendardata/internal/mapper/GoalMapper.kt` | `CalendarDataMapperGoalMapper.kt` |
 | `categories/data/CategoryRepositoryImpl.kt` | `CategoriesDataCategoryRepositoryImpl.kt` |
 | `categories/ui/list/CategoriesListScreen.kt` | `CategoriesUiListScreen.kt` |

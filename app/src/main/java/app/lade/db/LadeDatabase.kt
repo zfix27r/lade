@@ -8,12 +8,12 @@ import app.lade.chatstore.ChatDictDao
 import app.lade.chatstore.ChatDictEntity
 import app.lade.chatstore.ChatMessageDao
 import app.lade.chatstore.ChatMessageEntity
-import app.lade.agendastore.dao.EntryDao
-import app.lade.agendastore.entities.EntryEntity
-import app.lade.agendastore.dao.GoalDao
-import app.lade.agendastore.entities.GoalEntity
-import app.lade.agendastore.dao.LogDao
-import app.lade.agendastore.entities.LogEntity
+import app.lade.agendastore.internal.dao.EntryDao
+import app.lade.agendastore.internal.entities.EntryEntity
+import app.lade.agendastore.internal.dao.GoalDao
+import app.lade.agendastore.internal.entities.GoalEntity
+import app.lade.agendastore.internal.dao.LogDao
+import app.lade.agendastore.internal.entities.LogEntity
 
 @Database(
 	entities = [

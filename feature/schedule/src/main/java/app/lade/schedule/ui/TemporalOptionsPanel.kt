@@ -3,34 +3,30 @@ package app.lade.schedule.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import app.lade.daypart.domain.matchingPart
-import app.lade.daypart.ui.DayPartChipRow
+import app.lade.domain.rrule.usecases.ValidateRruleUseCase
 import app.lade.resources.R
 import app.lade.schedule.data.TemporalOptions
 import app.lade.schedule.data.TemporalOptionsConfig
 import app.lade.schedule.ui.components.AlarmDropdown
 import app.lade.schedule.ui.components.CollapsedRecurrenceRow
 import app.lade.schedule.ui.components.ReminderDropdown
-import app.lade.schedule.ui.components.SingleDateButton
-import app.lade.schedule.ui.components.SingleTimeButton
 import app.lade.schedule.ui.components.TemporalSection
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TemporalOptionsPanel(
 	value: TemporalOptions,
 	onChange: (TemporalOptions) -> Unit,
 	config: TemporalOptionsConfig,
 	modifier: Modifier = Modifier,
+	validateRruleUseCase: ValidateRruleUseCase,
 ) {
 	val timePattern = stringResource(R.string.format_time_hm)
 	val timeFmt = remember(timePattern) { DateTimeFormatter.ofPattern(timePattern) }
@@ -39,7 +35,7 @@ fun TemporalOptionsPanel(
 		verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_md)),
 	) {
 		if (config.showDate) {
-			TemporalSection(
+/*			TemporalSection(
 				title = stringResource(R.string.temporal_section_date),
 				useCard = config.useSectionCards,
 			) {
@@ -48,7 +44,7 @@ fun TemporalOptionsPanel(
 					date = value.dateFrom ?: LocalDate.now(),
 					onPicked = { onChange(value.copy(dateFrom = it)) },
 				)
-			}
+			}*/
 		}
 		if (config.showDateRange) {
 			TemporalSection(
@@ -64,7 +60,7 @@ fun TemporalOptionsPanel(
 			}
 		}
 		if (config.showTime) {
-			TemporalSection(
+/*			TemporalSection(
 				title = stringResource(R.string.temporal_section_time),
 				useCard = config.useSectionCards,
 			) {
@@ -95,7 +91,7 @@ fun TemporalOptionsPanel(
 					onClear = { onChange(value.copy(time = null)) },
 					clearable = true,
 				)
-			}
+			}*/
 		}
 		if (config.showTimeRange) {
 			TemporalSection(
@@ -116,9 +112,10 @@ fun TemporalOptionsPanel(
 				useCard = config.useSectionCards,
 			) {
 				CollapsedRecurrenceRow(
-					draft = value.recurrence,
-					presets = config.recurrencePresets,
-					onDraftChange = { onChange(value.copy(recurrence = it)) },
+					rruleModel = value.rrule,
+					rrulePresets = config.rrulePresets,
+					onChange = { onChange(value.copy(rrule = it)) },
+					validateRruleUseCase = validateRruleUseCase,
 				)
 			}
 		}

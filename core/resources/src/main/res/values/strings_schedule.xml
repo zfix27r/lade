@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<string name="format_time_hm">HH:mm</string>
+	<string name="format_date_from">С %1$s</string>
+	<string name="format_date_to">По %1$s</string>
+	<string name="format_time_from">С %1$s</string>
+	<string name="format_time_to">До %1$s</string>
+	<string name="format_time_optional">Время: %1$s</string>
+	<string name="format_habit_supporting">%1$s %2$s · %3$s</string>
+	<string name="format_schedule_supporting">%1$s – %2$s, %3$s–%4$s · %5$s</string>
+
+	<string name="temporal_section_date">Дата</string>
+	<string name="temporal_section_date_range">Период дат</string>
+	<string name="temporal_date_to_open">Без конца</string>
+	<string name="temporal_date_to_clear">Убрать дату окончания</string>
+	<string name="temporal_section_time">Время</string>
+	<string name="temporal_section_time_range">Интервал суток</string>
+	<string name="temporal_section_recurrence">Повторение</string>
+	<string name="temporal_recurrence_add">Настроить повтор</string>
+	<string name="temporal_recurrence_sheet_title">Повторение</string>
+	<string name="temporal_recurrence_done">Готово</string>
+	<string name="daypart_morning">Утро</string>
+	<string name="daypart_midday">Обед</string>
+	<string name="daypart_evening">Вечер</string>
+	<string name="daypart_custom">Своё</string>
+	<string name="daypart_chip_with_time">%1$s · %2$s</string>
+	<string name="temporal_section_alarm">Будильник</string>
+	<string name="temporal_section_reminder">Напоминание</string>
+
+	<string name="temporal_pick_date">Выбрать дату</string>
+	<string name="temporal_time_unset">не задано</string>
+	<string name="temporal_field_type">Тип</string>
+	<string name="temporal_field_interval">Интервал</string>
+	<string name="temporal_field_days">Дни недели</string>
+	<string name="temporal_field_mode">Режим</string>
+	<string name="temporal_field_reminder">Заранее</string>
+</resources>

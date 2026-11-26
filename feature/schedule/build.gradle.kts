@@ -24,7 +24,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":feature:recurrence"))
+    implementation(project(":core:resources"))
+    implementation(project(":core:domain"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.material3)

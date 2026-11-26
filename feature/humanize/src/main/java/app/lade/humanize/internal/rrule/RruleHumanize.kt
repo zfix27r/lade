@@ -3,24 +3,29 @@ package app.lade.humanize.internal.rrule
 import android.content.Context
 import app.lade.humanize.R
 import app.lade.humanize.api.Humanized
-import app.lade.recurrence.api.DaysOfWeekFlags
-import app.lade.recurrence.api.RecurrenceDraft
-import app.lade.recurrence.api.RecurrencePreset
+import app.lade.domain.rrule.RruleFlags
+import app.lade.domain.rrule.usecases.GetRruleModelFromICalcUseCase
+import app.lade.domain.rrule.RrulePreset
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 
-internal class RruleHumanize(
-    private val context: Context,
+internal class RruleHumanize @Inject constructor(
+    @ApplicationContext private val context: Context,
+    private val getRruleModelFromICalcUseCase: GetRruleModelFromICalcUseCase
 ) {
     fun format(rrule: String): Humanized {
         if (rrule.isBlank()) return Humanized("", "")
-        val draft = RecurrenceDraft.fromRrule(rrule)
-        return when (draft.preset) {
-            RecurrencePreset.None -> Humanized("", "")
-            RecurrencePreset.Daily -> daily()
-            RecurrencePreset.EveryNDays -> everyNDays(draft.interval)
-            RecurrencePreset.Weekdays -> weekdays()
-            RecurrencePreset.Weekly -> weekly(draft.interval, draft.daysOfWeek)
-            RecurrencePreset.Monthly -> monthly(draft.interval)
-            RecurrencePreset.Yearly -> yearly(draft.interval)
+
+        val rruleModel = getRruleModelFromICalcUseCase.execute(rrule)
+
+        return when (rruleModel.preset) {
+            RrulePreset.None -> Humanized("", "")
+            RrulePreset.Daily -> daily()
+            RrulePreset.EveryNDays -> everyNDays(rruleModel.interval)
+            RrulePreset.Weekdays -> weekdays()
+            RrulePreset.Weekly -> weekly(rruleModel.interval, rruleModel.daysOfWeek)
+            RrulePreset.Monthly -> monthly(rruleModel.interval)
+            RrulePreset.Yearly -> yearly(rruleModel.interval)
         }
     }
 
@@ -49,8 +54,14 @@ internal class RruleHumanize(
 
         if (interval == 1 && days.size == 1) {
             return Humanized(
-                short = context.getString(R.string.humanize_rrule_weekly_one_short, days.first().short),
-                long = context.getString(R.string.humanize_rrule_weekly_one_long, days.first().long),
+                short = context.getString(
+                    R.string.humanize_rrule_weekly_one_short,
+                    days.first().short
+                ),
+                long = context.getString(
+                    R.string.humanize_rrule_weekly_one_long,
+                    days.first().long
+                ),
             )
         }
 
@@ -111,39 +122,46 @@ internal class RruleHumanize(
     }
 
     private fun selectedDays(flags: Int): List<DayLabel> =
-        DaysOfWeekFlags.ALL_DAY_FLAGS
-            .filter { DaysOfWeekFlags.has(flags, it) }
+        RruleFlags.ALL_DAY_FLAGS
+            .filter { RruleFlags.has(flags, it) }
             .map { dayLabel(it) }
 
     private fun dayLabel(flag: Int): DayLabel = when (flag) {
-        DaysOfWeekFlags.MONDAY -> DayLabel(
+        RruleFlags.MONDAY -> DayLabel(
             context.getString(R.string.humanize_day_mon_short),
             context.getString(R.string.humanize_day_mon_long),
         )
-        DaysOfWeekFlags.TUESDAY -> DayLabel(
+
+        RruleFlags.TUESDAY -> DayLabel(
             context.getString(R.string.humanize_day_tue_short),
             context.getString(R.string.humanize_day_tue_long),
         )
-        DaysOfWeekFlags.WEDNESDAY -> DayLabel(
+
+        RruleFlags.WEDNESDAY -> DayLabel(
             context.getString(R.string.humanize_day_wed_short),
             context.getString(R.string.humanize_day_wed_long),
         )
-        DaysOfWeekFlags.THURSDAY -> DayLabel(
+
+        RruleFlags.THURSDAY -> DayLabel(
             context.getString(R.string.humanize_day_thu_short),
             context.getString(R.string.humanize_day_thu_long),
         )
-        DaysOfWeekFlags.FRIDAY -> DayLabel(
+
+        RruleFlags.FRIDAY -> DayLabel(
             context.getString(R.string.humanize_day_fri_short),
             context.getString(R.string.humanize_day_fri_long),
         )
-        DaysOfWeekFlags.SATURDAY -> DayLabel(
+
+        RruleFlags.SATURDAY -> DayLabel(
             context.getString(R.string.humanize_day_sat_short),
             context.getString(R.string.humanize_day_sat_long),
         )
-        DaysOfWeekFlags.SUNDAY -> DayLabel(
+
+        RruleFlags.SUNDAY -> DayLabel(
             context.getString(R.string.humanize_day_sun_short),
             context.getString(R.string.humanize_day_sun_long),
         )
+
         else -> DayLabel("", "")
     }
 

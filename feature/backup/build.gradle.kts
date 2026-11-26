@@ -20,7 +20,6 @@ android {
 
 dependencies {
     implementation(project(":core:database"))
-    implementation(project(":db:agenda-store"))
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

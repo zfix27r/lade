@@ -22,7 +22,6 @@ import app.lade.resources.R
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimeRangePickerField(
 	start: LocalTime,

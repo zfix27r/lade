@@ -24,8 +24,8 @@ android {
 }
 
 dependencies {
-    api(project(":core:resources"))
-    api(project(":core:domain"))
+    implementation(project(":core:resources"))
+    implementation(project(":core:domain"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.material3)

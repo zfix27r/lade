@@ -27,9 +27,8 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":core:domain"))
 
-    implementation(project(":db:agenda-store"))
+    implementation(project(":core:agenda-store"))
 
-    implementation(project(":feature:calendar-data"))
     implementation(project(":feature:draft"))
     implementation(project(":feature:agenda-ui"))
 

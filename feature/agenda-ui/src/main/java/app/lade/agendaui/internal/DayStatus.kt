@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import app.lade.agenda.api.agenda.AgendaModel
@@ -70,4 +71,4 @@ private fun AgendaModel.toDayStats(today: LocalDate): DayStats {
         status = status,
         ratio = ratio,
     )
-}
+}*/

@@ -1,5 +1,5 @@
 ## ObserveRangeUseCase
-UseCase раскладывает данные entry+goal+log по дням из диапазона дат. Entry не привязаны к датам жёстко: у них есть `dateTimeFrom`, опциональные `dateTimeTo` и `rrule`.
+UseCase раскладывает данные entry+goal+log по дням из диапазона дат. Entry не привязаны к датам жёстко: у них есть `startEpochDay`, опциональные `finishEpochDay` и `rrule`.
 
 ```
 Request (dateTimeFrom, dateTimeTo)

@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.lifecycle.ViewModel
@@ -208,4 +209,4 @@ class AgendaDetailViewModel @Inject constructor(
     fun selectPeriod(period: AgendaStatsPeriod) {
         _state.value = _state.value.copy(period = period)
     }
-}
+}*/

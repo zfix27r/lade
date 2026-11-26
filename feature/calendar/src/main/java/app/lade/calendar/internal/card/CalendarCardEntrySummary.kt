@@ -19,7 +19,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.lade.calendar.R
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import app.lade.ui.entry.icon
 import app.lade.ui.theme.IconSizes
 import app.lade.ui.theme.Row
@@ -27,7 +26,7 @@ import app.lade.ui.theme.Spacing
 
 @Composable
 internal fun CalendarCardEntrySummary(
-    agenda: CalendarDataAgendaModel,
+    agenda: CalendarAgendaModel,
     onOpenAgenda: () -> Unit,
     onLongPress: () -> Unit,
     onToggleExpand: () -> Unit,

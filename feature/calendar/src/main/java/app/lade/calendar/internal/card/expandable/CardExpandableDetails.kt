@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import app.lade.calendardata.api.models.CalendarDataGoalModel
+import app.lade.agendastore.api.calendar.CalendarGoalModel
 
 @Composable
 internal fun CardExpandableDetails(
-    goals: List<CalendarDataGoalModel>,
+    goals: List<CalendarGoalModel>,
     onBinaryClick: (Long) -> Unit,
     onValueChange: (Long, Int) -> Unit,
     modifier: Modifier = Modifier,

@@ -17,5 +17,5 @@ android {
 }
 
 dependencies {
-    api(project(":db:agenda"))
+    implementation(project(":core:domain"))
 }

@@ -25,23 +25,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import app.lade.domain.rrule.RruleModel
+import app.lade.domain.rrule.RrulePreset
+import app.lade.domain.rrule.usecases.ValidateRruleUseCase
 import app.lade.resources.R
-import app.lade.schedule.ui.label
-import app.lade.recurrence.api.RecurrenceDraft
-import app.lade.recurrence.api.RecurrencePreset
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CollapsedRecurrenceRow(
-    draft: RecurrenceDraft,
-    presets: List<RecurrencePreset>,
-    onDraftChange: (RecurrenceDraft) -> Unit,
+    rruleModel: RruleModel,
+    rrulePresets: List<RrulePreset>,
+    onChange: (RruleModel) -> Unit,
+    validateRruleUseCase: ValidateRruleUseCase,
 ) {
     var sheetOpen by remember { mutableStateOf(false) }
-    var draftInSheet by remember(draft) { mutableStateOf(draft) }
+    var draftInSheet by remember(rruleModel) { mutableStateOf(rruleModel) }
     OutlinedButton(
         onClick = {
-            draftInSheet = draft
+            draftInSheet = rruleModel
             sheetOpen = true
         },
         modifier = Modifier.fillMaxWidth(),
@@ -54,7 +55,7 @@ fun CollapsedRecurrenceRow(
                 Icons.Filled.Add,
                 contentDescription = stringResource(R.string.temporal_recurrence_add),
             )
-            Text(draft.label())
+            //Text(draft.label())
         }
     }
     if (sheetOpen) {
@@ -77,17 +78,17 @@ fun CollapsedRecurrenceRow(
                     style = MaterialTheme.typography.titleMedium,
                 )
                 RecurrenceEditor(
-                    draft = draftInSheet,
-                    presets = presets,
+                    rruleModel = draftInSheet,
+                    rrulePresets = rrulePresets,
                     onDraftChange = { draftInSheet = it },
                 )
                 Button(
                     onClick = {
-                        onDraftChange(draftInSheet)
+                        onChange(draftInSheet)
                         sheetOpen = false
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = draftInSheet.hasValidDays(),
+                    enabled = validateRruleUseCase.execute(rruleModel),
                 ) {
                     Text(stringResource(R.string.temporal_recurrence_done))
                 }

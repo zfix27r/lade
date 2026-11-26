@@ -4,7 +4,6 @@ import app.lade.draft.api.DraftApi
 import app.lade.draft.internal.DraftApiImpl
 import app.lade.draft.internal.data.DraftRepository
 import app.lade.draft.internal.domain.DraftStore
-import app.lade.draft.internal.ui.bar.DraftStateHolder
 import app.lade.entry.EntryKindResolver
 import dagger.Binds
 import dagger.Module

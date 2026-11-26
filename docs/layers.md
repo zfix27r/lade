@@ -55,7 +55,7 @@ CalendarScreen                (feature/calendar/internal)
 ```
 
 `ObserveCalendarUseCase` собирает три `Flow` через `combine` и на каждый день недели
-проецирует `Entry` → `CalendarDayModel`. Проекция `CalendarDayProjector` — единственное
+проецирует `Entry` → `MoreModel`. Проекция `CalendarDayProjector` — единственное
 место, где решается «показывать ли entry на эту дату».
 
 ## Где может врать

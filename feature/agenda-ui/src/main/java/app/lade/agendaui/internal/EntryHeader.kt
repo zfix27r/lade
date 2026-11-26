@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -55,4 +56,4 @@ fun EntryHeader(
             )
         }
     }
-}
+}*/

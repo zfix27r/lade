@@ -1,24 +1,26 @@
 package app.lade.backup.internal.di
 
-import app.lade.backup.api.BackupPort
-import app.lade.backup.internal.BackupCoordinator
-import app.lade.backup.internal.BackupCoordinatorImpl
-import app.lade.backup.internal.BackupPortImpl
-import dagger.Binds
+import app.lade.backup.api.BackupExportUseCase
+import app.lade.backup.api.BackupImportUseCase
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-internal abstract class BackupModule {
+internal object BackupModule {
 
-    @Binds
+    @Provides
     @Singleton
-    internal abstract fun bindBackupPort(impl: BackupPortImpl): BackupPort
+    fun providesBackupExportUseCase(
+        export: BackupExportUseCase,
+    ): BackupExportUseCase = export
 
-    @Binds
+    @Provides
     @Singleton
-    internal abstract fun bindBackupCoordinator(impl: BackupCoordinatorImpl): BackupCoordinator
+    fun providesBackupImportUseCase(
+        import: BackupImportUseCase,
+    ): BackupImportUseCase = import
 }

@@ -58,15 +58,15 @@
 | `epochDay` | Long | **Ключевое поле** — день, к которому относится факт |
 | `goalId` | Long? | null = таймер/entry без цели |
 | `title` | String? | Копия на момент записи |
-| `plannedAmount` | Int? | План на день |
-| `plannedRepeat` | Int? | |
-| `plannedWeight` | Double? | |
+| `goalAmount` | Int? | План на день |
+| `goalRepeat` | Int? | |
+| `goalWeight` | Double? | |
 | `unit` | String? | |
-| `actualAmount` | Int? | Факт (сколько сделано/накоплено) |
-| `actualRepeat` | Int? | |
-| `actualWeight` | Double? | |
+| `amount` | Int? | Факт (сколько сделано/накоплено) |
+| `repeat` | Int? | |
+| `weight` | Double? | |
 | `origin` | String | Откуда создано |
-| `createdAtEpochMs` | Long | |
+| `createdAtSec` | Long | |
 
 > **Нет полей таймера.** Таймер управляется в памяти приложения, а в лог пишется только **закрытый результат**.
 
@@ -90,7 +90,7 @@
 При остановке/закрытии таймера система:
 
 1. Определяет, сколько минут пришлось на каждый день (если таймер перешёл через полночь — **обрезка по границе дня**).
-2. Пишет **одну или две строки** в `logs` с `actualAmount` (минуты) и `origin = "timer"`.
+2. Пишет **одну или две строки** в `logs` с `amount` (минуты) и `origin = "timer"`.
 
 Пример:
 
@@ -157,12 +157,12 @@ SELECT * FROM logs WHERE epochDay BETWEEN :from AND :to ORDER BY epochDay
 2. Система запускает таймер в памяти.
 3. При остановке:
    - Вычислить пересечения с днями.
-   - Записать `actualAmount` в `logs` для каждого дня.
+   - Записать `amount` в `logs` для каждого дня.
 4. При следующем открытии дня — в логе уже есть строка с результатом.
 
 ### Шаг 4. Запись результата по цели
 
-Пользователь открывает день → видит `goal` с `plannedAmount` → вводит факт:
+Пользователь открывает день → видит `goal` с `goalAmount` → вводит факт:
 
 ```
 UPDATE logs SET actualAmount = :value WHERE epochDay = :day AND goalId = :goalId
@@ -181,7 +181,7 @@ UPDATE logs SET actualAmount = :value WHERE epochDay = :day AND goalId = :goalId
 | Вес 75 кг | `kg` | 75 | null | Цель без повтора |
 | Пить воду 2л в день | `liters` | 2 | 1 | С накоплением в течение дня |
 
-**Факт фиксируется в `actualAmount`.** Если цель с repeat — запрос считает сумму за период:
+**Факт фиксируется в `amount`.** Если цель с repeat — запрос считает сумму за период:
 
 ```sql
 SELECT SUM(actualAmount) FROM logs 
@@ -190,7 +190,7 @@ WHERE goalId = :goalId AND epochDay BETWEEN :from AND :to
 
 ## Варианты записей в логе
 
-| `kind` | `goalId` | `plannedAmount` | `actualAmount` | Смысл строки |
+| `kind` | `goalId` | `goalAmount` | `amount` | Смысл строки |
 |---|---|---|---|---|
 | `task` | null | null | null | Задача видна в дне |
 | `event` | null | null | null | Мероприятие видно в дне |

@@ -1,3 +1,4 @@
+/*
 package app.lade.agendaui.internal
 
 import androidx.compose.foundation.layout.Arrangement
@@ -94,4 +95,4 @@ private fun GoalCard(
             )
         }
     }
-}
+}*/

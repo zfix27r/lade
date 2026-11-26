@@ -1,7 +1,6 @@
 package app.lade.schedule.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.FilterChip
@@ -10,10 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import app.lade.domain.rrule.RruleFlags
+import app.lade.domain.rrule.labels.weekdayLabelRes
 import app.lade.resources.R
-import app.lade.recurrence.api.DaysOfWeekFlags
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DaysOfWeekSelector(
 	flags: Int,
@@ -28,8 +27,8 @@ fun DaysOfWeekSelector(
 	) {
 		weekdayLabelRes.forEach { (day, labelRes) ->
 			FilterChip(
-				selected = DaysOfWeekFlags.has(flags, day),
-				onClick = { onFlagsChange(DaysOfWeekFlags.toggle(flags, day)) },
+				selected = RruleFlags.has(flags, day),
+				onClick = { onFlagsChange(RruleFlags.toggle(flags, day)) },
 				label = { Text(stringResource(labelRes)) },
 			)
 		}

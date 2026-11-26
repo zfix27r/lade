@@ -2,11 +2,11 @@ package app.lade.calendar.internal.card.expandable
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import app.lade.calendardata.api.models.CalendarDataGoalModel
+import app.lade.agendastore.api.calendar.CalendarGoalModel
 
 @Composable
 internal fun CardExpandableGoalRow(
-    goal: CalendarDataGoalModel,
+    goal: CalendarGoalModel,
     onBinaryClick: () -> Unit,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,

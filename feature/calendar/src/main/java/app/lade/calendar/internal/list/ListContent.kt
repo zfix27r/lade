@@ -22,18 +22,17 @@ import app.lade.calendar.api.config.ListConfig
 import app.lade.calendar.internal.card.CalendarCardEntry
 import app.lade.calendar.internal.card.expandable.CardExpandableKey
 import app.lade.calendar.internal.card.expandable.rememberCardExpandableState
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
-import app.lade.calendardata.api.models.CalendarDayModel
+import app.lade.agendastore.api.calendar.CalendarModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
 @Composable
 internal fun ListContent(
-    days: StateFlow<List<CalendarDayModel>>,
+    days: StateFlow<List<CalendarModel>>,
     topOffsetProvider: () -> Dp,
     listState: LazyListState,
     navToAgendaByEntryId: (Long) -> Unit,
-    onEntryLongPress: (LocalDate, CalendarDataAgendaModel) -> Unit,
+    onEntryLongPress: (LocalDate, CalendarAgendaModel) -> Unit,
     onGoalToggle: (Long, LocalDate, Long) -> Unit,
     onGoalValueChange: (Long, LocalDate, Long, Int) -> Unit,
     config: ListConfig,

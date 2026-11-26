@@ -33,7 +33,6 @@ import app.lade.calendar.internal.drag.CalendarDragDirection
 import app.lade.calendar.internal.main.CalendarActions
 import app.lade.calendar.internal.week.data.GRID_HOUR_FROM
 import app.lade.calendar.internal.week.data.GRID_HOUR_TO
-import app.lade.calendardata.api.models.CalendarDataAgendaModel
 import kotlinx.coroutines.flow.StateFlow
 import java.time.LocalDate
 
@@ -42,7 +41,7 @@ internal fun WeekLayout(
     visibleDate: StateFlow<LocalDate>,
     selectedDate: StateFlow<LocalDate>,
     weeks: StateFlow<List<CalendarDatesWeekModel>>,
-    days: StateFlow<List<CalendarDataAgendaModel>>,
+    days: StateFlow<List<CalendarAgendaModel>>,
     actions: CalendarActions,
     modifier: Modifier = Modifier,
     config: CalendarConfig = DefaultCalendarConfig,

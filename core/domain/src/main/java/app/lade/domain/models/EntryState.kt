@@ -25,10 +25,4 @@ enum class EntryState(val storage: Int) {
     PAUSED(2),
     COMPLETED(3),
     MISSED(4),
-    ;
-
-    companion object {
-        fun fromStorage(value: Int): EntryState =
-            entries.find { it.storage == value } ?: ACTIVE
-    }
 }

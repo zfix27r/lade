@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="home_headline">Главный экран</string>
+	<string name="home_subtitle">Списки → Добавить</string>
+	<string name="home_categories">Категории</string>
+	<string name="home_habits">Привычки</string>
+	<string name="home_time">Занятость</string>
+	<string name="home_entries">Записи</string>
+	<string name="home_calendar">Календарь</string>
+	<string name="home_devices">Устройства</string>
+	<string name="home_calsync">Календари</string>
+
+	<string name="more_title">Ещё</string>
+	<string name="today_section_title">Сегодня</string>
+	<string name="today_free">Свободно: %1$s</string>
+	<string name="today_due_summary">Привычки: %1$d из %2$d отмечено</string>
+	<string name="today_due_empty">Нет привычек на сегодня</string>
+	<string name="today_entries_empty">Нет записей на сегодня</string>
+	<string name="today_entries_open">Открыто сегодня: %1$d</string>
+	<string name="today_open_calendar">Открыть календарь</string>
+	<string name="more_section_lists">Списки</string>
+	<string name="more_section_links">Справочники и подключения</string>
+
+	<string name="home_entries_subtitle">Задачи, события, привычки, расписание</string>
+	<string name="kind_priority_title">Порядок слоёв</string>
+	<string name="kind_priority_subtitle">Что сверху при пересечении в календаре</string>
+	<string name="kind_priority_hint">Ниже в списке — выше на календаре при пересечении. По умолчанию: расписание → привычка → задача → событие.</string>
+	<string name="kind_priority_rank">Слой %1$d</string>
+	<string name="kind_priority_move_up">Выше</string>
+	<string name="kind_priority_move_down">Ниже</string>
+</resources>

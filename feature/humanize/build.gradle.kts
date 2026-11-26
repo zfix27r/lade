@@ -19,7 +19,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":db:agenda"))
+    implementation(project(":core:resources"))
+    implementation(project(":core:domain"))
     implementation(project(":feature:recurrence"))
 
     implementation(libs.androidx.core.ktx)

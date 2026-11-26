@@ -28,8 +28,8 @@ Entry (entries) ──┬── Goal (goals)   [1:N, CASCADE]
 | `RRULE` | Строка повторения (biweekly) в `entries.rrule`, за портом `RecurrenceEngine`. |
 | `epochDay` | День как `Long` (`LocalDate.toEpochDay()`). Время внутри дня — минуты от полуночи (`Int`). |
 | `DayPart` | Часть дня (утро/день/вечер) для группировки в UI. Своей таблицы нет. |
-| `temporal` | Слой повторений и пикеров: `temporal.domain` (RRULE, `RecurrenceDraft`) + `temporal.ui`. |
-| `Timer` | Открытый `Log` с `timerStartedAtMs != null`. Закрывается `…TimerFinishUseCase`: `timerStartedAtMs = null`, пишется `actualAmount`. |
+| `temporal` | Слой повторений и пикеров: `temporal.domain` (RRULE, `RruleConverter`) + `temporal.ui`. |
+| `Timer` | Открытый `Log` с `timerStartedAtMs != null`. Закрывается `…TimerFinishUseCase`: `timerStartedAtMs = null`, пишется `amount`. |
 | `SSOT` | Единственный источник правды. Для данных — Room; отключение интеграции не удаляет ручные данные. |
 
 ## Таблицы
@@ -72,11 +72,11 @@ Entry (entries) ──┬── Goal (goals)   [1:N, CASCADE]
 | `epochDay` | `Long` | день факта, индекс |
 | `goalId` | `Long?` | индекс; `null` — факт по всему `Entry` |
 | `title` | `String?` | |
-| `plannedAmount` / `plannedRepeat` / `plannedWeight` | `Int?` / `Int?` / `Double?` | снимок плана на день |
+| `goalAmount` / `goalRepeat` / `goalWeight` | `Int?` / `Int?` / `Double?` | снимок плана на день |
 | `unit` | `String?` | |
-| `actualAmount` / `actualRepeat` / `actualWeight` | `Int?` / `Int?` / `Double?` | факт |
+| `amount` / `repeat` / `weight` | `Int?` / `Int?` / `Double?` | факт |
 | `timerStartedAtMs` | `Long?` | `!= null` — таймер идёт |
-| `createdAtEpochMs` | `Long` | |
+| `createdAtSec` | `Long` | |
 
 Открытый таймер: `goalId == null && origin-метка == "timer" && actualAmount == null`.
 Составные индексы: `(entryId, epochDay)`, `(goalId, epochDay)`.
@@ -121,7 +121,7 @@ Entry (entries) ──┬── Goal (goals)   [1:N, CASCADE]
 | `text` | `String` | |
 | `messageKey` | `String?` | |
 | `detail` | `String?` | |
-| `createdAtEpochMs` | `Long` | |
+| `createdAtSec` | `Long` | |
 
 ## Правила
 

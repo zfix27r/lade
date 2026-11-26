@@ -35,9 +35,9 @@ fun RecurrenceSettingsRow(
 
     if (expanded) {
         CollapsedRecurrenceRow(
-            draft = draft,
-            presets = presets,
-            onDraftChange = onDraftChange,
+            rruleModel = draft,
+            rrulePresets = presets,
+            onChange = onDraftChange,
         )
     }
 }
